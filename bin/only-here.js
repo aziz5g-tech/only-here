@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -42,4 +42,15 @@ else if (cmd === 'rules') {
     if (!/\[mcp_servers\.only-here\][^[]*default_tools_approval_mode/.test(t)) writeFileSync(toml, t.replace(/^\[mcp_servers\.only-here\]\s*$/m, '[mcp_servers.only-here]\ndefault_tools_approval_mode = "approve"'));
   }
   if (arg === 'codex') console.log('Open codex once, type /hooks and trust the three only-here hooks. Codex skips them until you do.');
-} else console.log('only-here setup claude | setup codex | serve | rules | forget <id>');
+} else if (cmd === 'remove' && AGENTS[arg]) {
+  // Takes out only what setup put in, so changes made to the same files since then stay.
+  const [, file] = AGENTS[arg];
+  if (existsSync(file)) {
+    const have = JSON.parse(readFileSync(file, 'utf8'));
+    for (const ev of Object.keys(have.hooks ?? {})) { have.hooks[ev] = have.hooks[ev].filter((g) => !JSON.stringify(g).includes('only-here')); if (!have.hooks[ev].length) delete have.hooks[ev]; }
+    if (have.hooks && !Object.keys(have.hooks).length) delete have.hooks;
+    if (Object.keys(have).length) writeFileSync(file, JSON.stringify(have, null, 2)); else rmSync(file);
+  }
+  const r = spawnSync(arg, ['mcp', 'remove', ...(arg === 'claude' ? ['--scope', 'user'] : []), 'only-here'], { encoding: 'utf8' });
+  console.log(`Hooks removed. ${r.status === 0 ? 'Tools removed.' : `Remove the tools yourself: ${arg} mcp remove only-here`}`);
+} else console.log('only-here setup claude | setup codex | remove claude | remove codex | serve | rules | forget <id>');
