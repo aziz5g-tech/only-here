@@ -1,7 +1,7 @@
 const {chromium}=require('/opt/node22/lib/node_modules/playwright');
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHR||undefined});let bad=0;const ok=(n,v,x='')=>{console.log(v?'ok ':'BAD',n,v?'':x);if(!v)bad++};
 const {write}=await import('/home/user/signed-off/server/model.js');
-const go=async(w,h,dark,scopes)=>{const p=await b.newPage({viewport:{width:w,height:h},colorScheme:dark?'dark':'light'});p.on('pageerror',e=>ok('error '+e.message,false));await p.goto('file:///home/user/only-here/index.html');
+const go=async(w,h,dark,scopes)=>{const p=await b.newPage({viewport:{width:w,height:h},colorScheme:dark?'dark':'light'});p.on('pageerror',e=>ok('error '+e.message,false));await p.goto('file:///home/user/only-here/web/index.html');
  const send=async()=>{await p.click('#send');await p.waitForFunction(()=>!document.querySelector('.dots')&&!document.getElementById('send').disabled||document.querySelector('.ask'),null,{timeout:40000});await p.waitForTimeout(900)};
  const T=()=>p.innerText('#log'),shot=(n)=>p.screenshot({path:`/tmp/shots/oh-${w}${dark?'d':''}-${n}.png`}),nx=()=>p.click('.next');
  const fits=async(n)=>ok(`${w} ${n} no sideways`,await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&[...document.querySelectorAll('.map,.pill,.opt')].every(e=>e.getBoundingClientRect().right<=innerWidth+1||e.closest('#rows'))));
@@ -15,7 +15,7 @@ await r.p.fill('#say','I prefer short commit messages.');await r.send();ok('own 
 const p=await b.newPage({viewport:{width:1440,height:900}});p.on('pageerror',e=>ok('error '+e.message,false));
 await p.exposeFunction('model',async(t)=>(await write(t)).text);
 await p.addInitScript(()=>{window.claude={use:async(n)=>n==='sample'?{json:async(q)=>JSON.parse((await window.model(q)).replace(/^```json|```$/gm,''))}:null}});
-await p.goto('file:///home/user/only-here/index.html');await p.waitForTimeout(500);
+await p.goto('file:///home/user/only-here/web/index.html');await p.waitForTimeout(500);
 const say=async(id,t)=>{await p.click(`#rows [data-chat=${id}]`);await p.fill('#say',t);await p.click('#send');await p.waitForFunction(()=>!document.querySelector('.dots'),null,{timeout:60000});await p.waitForTimeout(600);const x=await p.innerText('#log');console.log(`   [${id}] ${t}\n     -> ${x.replace(/\s+/g,' ').slice(-330)}`);return x};
 let x=await say('trip','I always want an aisle seat when I fly.');ok('typed preference is asked',/Where should I remember/.test(x));await p.screenshot({path:'/tmp/shots/oh-own.png'});await p.click('.ask [data-scope=topic]');
 x=await say('car','Book me a flight to Lisbon next Friday.');ok('topic follows to another chat',/aisle/i.test(x));

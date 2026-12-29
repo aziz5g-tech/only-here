@@ -1,0 +1,1 @@
+{ "name": "only-here", "version": "0.1.0", "description": "Asks where a preference belongs, then keeps it there. One Meko memory for Claude Code and Codex.", "type": "module", "bin": { "only-here": "bin/only-here.js" }, "engines": { "node": ">=20" }, "scripts": { "test": "node --test test/*.test.js", "start": "node bin/only-here.js serve" }, "license": "MIT" }
