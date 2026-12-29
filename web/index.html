@@ -36,7 +36,7 @@ nav h2{font:600 13px/1.3 var(--round);color:var(--dim);margin:8px 10px 4px}
 nav.wet .row{opacity:.42}nav.wet .row.lit{opacity:1;color:#fff}nav.wet .row.lit::after{clip-path:inset(0 0 0 0 round 11px)}nav.wet .lit .drop{background:#fff}
 .row span{flex:1}.drop{width:10px;height:10px;border-radius:50%;background:var(--pt);flex:none;margin-inline-start:-3px}
 .go{font:700 13px/1 var(--round);background:var(--btn);color:var(--onbtn);padding:6px 9px;border-radius:20px;flex:none}
-nav footer{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding:0 12px}nav footer b{font:700 16px/1 var(--round)}nav footer button,.quiet{font-size:15px;color:var(--dim);min-height:44px}.quiet:hover,nav footer button:hover{color:var(--ink)}
+nav footer{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding:0 12px}nav footer b{font:700 16px/1 var(--round)}.acts{display:flex;gap:16px;white-space:nowrap}nav footer:has(#memlog:not([hidden])){flex-wrap:wrap}nav footer button,.quiet{font-size:15px;color:var(--dim);min-height:44px}.quiet:hover,nav footer button:hover{color:var(--ink)}
 main{background:var(--win);display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .head{padding:20px clamp(18px,4vw,44px) 14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;position:relative;z-index:2;border-bottom:1px solid var(--line)}
 .head h1{font:700 24px/1.15 var(--round);margin:0;margin-inline-end:auto;letter-spacing:-.01em}.head h1 small{font:400 16px/1.2 -apple-system,Nunito,sans-serif;color:var(--dim);margin-inline-start:9px;letter-spacing:0}
@@ -92,6 +92,7 @@ textarea{flex:1;font:inherit;color:inherit;background:none;border:0;outline:0;pa
 @keyframes up{from{opacity:0;transform:translateY(9px)}}@keyframes fill{from{transform:scaleX(0)}}@keyframes strike{from{background-size:0 2px}}@keyframes rise{from{transform:translateY(100%)}}@keyframes breathe{50%{opacity:.25;transform:scale(.7)}}
 .mob{display:none}
 @media(max-width:900px){#win{grid-template-columns:212px minmax(0,1fr)}#app{padding:12px}}
+#pop ol{list-style:none;margin:0;padding:0;max-height:min(420px,54vh);overflow:auto}#pop li{padding:10px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.4}#pop li small{display:block;color:var(--dim);font-size:14px}
 @media(max-width:680px){body{font-size:16px}#app{padding:0}#win{border-radius:0;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);box-shadow:none}
 nav{display:block;padding:2px 0 10px;overflow:hidden;display:flex}.lights{display:none}nav footer{padding:0 16px;order:-1;margin:0}
 #rows{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;padding:0 16px}nav section{margin:0;flex:none;display:flex;flex-wrap:nowrap;align-items:center}nav section h2{margin:0 2px 0 0;white-space:nowrap}nav section:first-child h2{display:none}.row{width:auto;white-space:nowrap;padding:0 11px;font-size:15px}
@@ -108,7 +109,7 @@ main{border-radius:22px 22px 0 0;overflow:hidden}.head{padding:16px 18px 12px}.h
 <body>
 <svg id="wall" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="s" x2="0" y2="1"><stop style="stop-color:var(--sky1)"/><stop offset=".72" style="stop-color:var(--sky2)"/></linearGradient><radialGradient id="u"><stop style="stop-color:var(--sun)"/><stop offset=".22" style="stop-color:var(--sun)" stop-opacity=".75"/><stop offset="1" style="stop-color:var(--sun)" stop-opacity="0"/></radialGradient><linearGradient id="a" x2="0" y2="1"><stop style="stop-color:var(--h1)"/><stop offset="1" style="stop-color:var(--h2)"/></linearGradient><linearGradient id="b" x2="0" y2="1"><stop style="stop-color:var(--h2)"/><stop offset="1" style="stop-color:var(--h3)"/></linearGradient></defs><path fill="url(#s)" d="M0 0h1200v800H0z"/><circle cx="150" cy="470" r="330" fill="url(#u)"/><path fill="url(#a)" opacity=".75" d="M0 540c120-70 230-66 350-8s240 40 380-34 300-70 470 30v272H0z"/><path fill="url(#b)" d="M0 640c170-84 320-60 470-10s300 24 430-36 220-40 300-6v212H0z"/><path fill="var(--h3)" d="M0 742c220-78 400-34 600-22s420-52 600-34v114H0z"/></svg>
 <div id="app"><div id="win" data-v2>
-<nav id="nav" aria-label="Chats"><div class="lights" aria-hidden="true"><i></i><i></i><i></i></div><div id="rows"></div><footer><b>Only Here</b><button id="reset">Start over</button></footer></nav>
+<nav id="nav" aria-label="Chats"><div class="lights" aria-hidden="true"><i></i><i></i><i></i></div><div id="rows"></div><footer><b>Only Here</b><span class="acts"><button id="memlog" data-pop="log" hidden>Memory log</button><button id="reset">Start over</button></span></footer></nav>
 <main><div class="head" id="head"></div><div id="log" aria-live="polite"></div><div><form id="f"><div class="bar"><textarea id="say" rows="1" aria-label="Message"></textarea><button id="send" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div></form><p id="note"></p></div></main>
 </div></div>
 <script>
@@ -123,7 +124,7 @@ const CHATS=[
  {id:'blog',name:'Codex',agent:'Codex',project:'Blog',group:'Blog project',topics:['styling']}];
 const chat=(id)=>CHATS.find((c)=>c.id===id),label=(c)=>c.project?`${c.agent}, ${c.project}`:c.name;
 const text=(t)=>({k:'text',t}),used=(r)=>({k:'used',r:r.id,t:r.text,where:r.from,p:r.p});
-const edit=(file,code,stop)=>({k:'edit',file,code,stop:stop&&{t:stop.text,from:stop.from,p:stop.p}});
+const edit=(file,code,stop)=>({k:'edit',file,code,stop:stop&&{id:stop.id,t:stop.text,from:stop.from,p:stop.p}});
 // Every answer is worked out from the rules that reach this chat, so a different choice gives a different ending.
 const PLAY={
  car:[{say:'I love red cars. What should I look at under $30,000?',run:()=>[text('Three to test drive: the Mazda3, the Honda Civic and the Toyota Corolla. All three come in a good red.'),{k:'ask',pref:'Likes red cars',key:'red',topic:'cars',guess:'topic'}]}],
@@ -140,6 +141,11 @@ const KEY='only-here-1',fresh=()=>({on:'car',rules:[],logs:{},done:[],n:0});
 let S=fresh(),busy=false,ai=null,seen=0,pop='',beat=0;
 // The first screen shows the three reaches one after another.
 function hero(){clearTimeout(hero.t);const h=$('hero');if(!h)return;const r={chat:'car',topic:'cars',scope:['chat','topic','all'][beat%3],p:0};h.innerHTML=map(r)+`<b>${esc(title(r))}</b>`;if(!still)hero.t=setTimeout(()=>{beat++;hero()},2100)}
+// Served by "only-here serve", every rule lives in Meko and is read back before each answer. Opened alone, the page keeps its own copy.
+const db=window.ONLY_HERE?async(f,a={})=>{const x=await fetch('/api/'+f,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(a)}),j=await x.json();if(!x.ok)throw new Error(j.error);return j}:null;
+let tail=Promise.resolve(),trouble='',entries=null;const newId=()=>'r'+Math.random().toString(36).slice(2,9).padEnd(7,'0');
+const sync=async()=>{if(!db)return true;await tail;try{const x=await db('state');S.rules=x.rules;ai=x.model;return true}catch(e){trouble=e.message;return false}};
+const tell=(f,a)=>{if(db)tail=tail.then(()=>db(f,a)).then(()=>{trouble=''},(e)=>{trouble=f==='turn'?'That answer is missing from the memory log.':`Not saved. ${e.message}`;return db('state').then((x)=>{S.rules=x.rules},()=>{}).then(()=>{if(!busy)render()})})};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}window.claude?.hot?.snapshot?.(()=>S)};
 const log=(id=S.on)=>S.logs[id]??=[];
 const applies=(r,c)=>r.scope==='all'||r.scope==='project'&&r.project===c.project||r.scope==='chat'&&r.chat===c.id||r.scope==='topic'&&(c.topics.includes(r.topic)||(S.extra?.[c.id]??[]).includes(r.topic));
@@ -171,6 +177,9 @@ function item(m,i,c){
  if(m.k==='ask'){const r=asked(m,c);return `<section class="ask p${r.p}${cls}" data-i="${i}"><h2>${esc(m.pref)}</h2><p>Where should I remember this?</p>${opts(r)}<button class="quiet" data-scope="no">Don’t save</button></section>`}
  return '';
 }
+const entry=(e)=>{const t=new Date(e.at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),to=()=>place({...e,scope:e.scope==='everywhere'?'all':e.scope,chat:CHATS.find((c)=>label(c)===e.from)?.id}).replace(/^./,(x)=>x.toLowerCase());
+ const [h,d]=e.type==='turn'?[e.stop?`Stopped a change to ${e.stop.file}`:`Answered in ${e.where}`,[e.stop?`${e.where}. ${e.stop.rule}, said in ${e.stop.from}`:`“${e.said.replace(/[.]$/,'')}”`,e.on.length?`Rules that reach here: ${e.on.join(', ')}`:'No rule reaches here',e.out.length&&`Kept out: ${e.out.join(', ')}`].filter(Boolean).join('. ')]:[`${{rule:'Kept',move:'Moved',forget:'Forgot'}[e.type]} “${e.rule}”`,e.type==='forget'?'':`${to()}, said in ${e.from}`];
+ return `<li><b>${esc(h)}</b><small>${esc(d?d+'. ':'')}${t}</small></li>`};
 // Colours the real sidebar as far as a choice reaches. Called while pointing at a choice and once when it is made.
 let dry;
 function wet(r){clearTimeout(dry);const n=$('nav');n.className=r?`wet p${r.p}`:'';const far=r&&steps(r.chat);n.querySelectorAll('.row').forEach((b)=>{const c=chat(b.dataset.chat);b.classList.toggle('lit',!!r&&applies(r,c));if(r)b.style.setProperty('--d',far(c))})}
@@ -190,25 +199,28 @@ function render(){
  hero();
  $('log').scrollTop=L.length?1e6:0;const card=$('log').querySelector('.ask');if(card&&card.offsetHeight>$('log').clientHeight-60)card.scrollIntoView({block:'start'});
  seen=L.length;
- $('head').innerHTML=`<h1>${esc(c.name)}${c.project?`<small>${esc(c.project)}</small>`:''}</h1><div class="tray">${[...inn.map((r)=>[r,1]),...out.map((r)=>[r,0])].map(([r,here])=>`<button class="pill p${r.p??0}${here?'':' off'}" data-pop="${r.id}" aria-expanded="${pop===r.id}" title="${here?'Used in this chat':'Stayed out of this chat'}"><i></i><span>${esc(r.text)}${here?'':' <span class="sr">stayed out</span>'}</span></button>`).join('')}</div>${open?`<div class="pop p${open.p??0}" id="pop"><h2>${esc(open.text)}</h2><p>You said it in ${esc(open.from)}</p>${opts({...open,p:open.p??0},1)}<button class="quiet" data-forget="${open.id}">Forget this</button></div>`:''}`;
+ $('head').innerHTML=`<h1>${esc(c.name)}${c.project?`<small>${esc(c.project)}</small>`:''}</h1><div class="tray">${[...inn.map((r)=>[r,1]),...out.map((r)=>[r,0])].map(([r,here])=>`<button class="pill p${r.p??0}${here?'':' off'}" data-pop="${r.id}" aria-expanded="${pop===r.id}" title="${here?'Used in this chat':'Stayed out of this chat'}"><i></i><span>${esc(r.text)}${here?'':' <span class="sr">stayed out</span>'}</span></button>`).join('')}</div>${open?`<div class="pop p${open.p??0}" id="pop"><h2>${esc(open.text)}</h2><p>You said it in ${esc(open.from)}</p>${opts({...open,p:open.p??0},1)}<button class="quiet" data-forget="${open.id}">Forget this</button></div>`:pop==='log'?`<div class="pop" id="pop"><h2>Memory log</h2><p>Read back from Meko, newest first</p><ol>${entries?entries.map(entry).join('')||'<li>Nothing yet.</li>':'<li>Reading…</li>'}</ol></div>`:''}`;
  const s=$('say');if(!busy&&!s.dataset.typed)s.value=mine&&!ask?PLAY[S.on][next[1]].say:'';
  s.placeholder=ask?'Choose where to remember it first':`Message ${c.agent}`;s.disabled=ask;$('send').disabled=busy||ask;
- $('note').textContent=ai?'Example chats. What you type yourself is answered by Claude.':'Example chats. Try a sentence of your own, such as “I prefer window seats”.';
+ $('note').textContent=trouble?trouble:db?`Example chats, real memory: every rule is kept in Meko and read back before each answer.${ai?` What you type yourself is answered by ${ai}.`:''}`:ai?'Example chats. What you type yourself is answered by Claude.':'Example chats. Try a sentence of your own, such as “I prefer window seats”.';
  grow();save();
 }
 const grow=()=>{const s=$('say');s.style.height='44px';s.style.height=Math.min(s.scrollHeight,120)+'px'};
-const sig=(c)=>S.rules.filter((r)=>applies(r,c)).map((r)=>r.id).join();
+const sig=(c)=>S.rules.filter((r)=>applies(r,c)).map((r)=>r.id+r.scope).join();
 async function play(id,i){
  const c=chat(id),L=log(id),p=PLAY[id][i];busy=true;
- L.push({k:'me',t:p.say,play:i,sig:null});L.push({k:'dots'});render();await wait(650);L.pop();
+ L.push({k:'me',t:p.say,play:i,sig:null});L.push({k:'dots'});render();const [,there]=await Promise.all([wait(650),sync()]);L.pop();
+ if(!there){L.push(text('I can’t reach the memory right now, so I won’t guess your rules. Try again in a moment.'));busy=false;render();return}
+ const on=S.rules.filter((r)=>applies(r,c)),from=L.length;
  for(const m of p.run(byKey(c))){L.push(m.k==='ask'?{...m,p:S.c=((S.c??-1)+1)%6}:m);if(S.on===id)render();await wait(m.k==='edit'?800:450)}
- L.find((m)=>m.play===i).sig=sig(c);if(!S.done.includes(id+i))S.done.push(id+i);busy=false;render();
+ L.find((m)=>m.play===i).sig=sig(c);const told=L.slice(from),hit=told.find((m)=>m.stop);tell('turn',{chat:id,said:p.say,on:on.map((r)=>r.id),reply:told.filter((m)=>m.k==='text').map((m)=>m.t).join(' '),stop:hit&&{id:hit.stop.id,file:hit.file}});if(!S.done.includes(id+i))S.done.push(id+i);busy=false;render();
 }
 const GUESS=[[/seat|flight|hotel|trip/i,'travel'],[/car|drive/i,'cars'],[/css|colou?r|font|button|style/i,'styling'],[/food|eat|coffee|meal|allerg/i,'food'],[/test|commit|code|npm|pnpm/i,'code']];
 async function own(t){
  const id=S.on,c=chat(id),L=log(id);busy=true;L.push({k:'me',t},{k:'dots'});render();
- const reach=S.rules.filter((r)=>r.scope==='topic'||applies(r,c));let a=null;
- if(ai)try{a=await ai.json(`You are ${c.agent}, in ${c.project?`the coding project ${c.project}`:`a chat called "${c.name}"`}. Reply to the user's message briefly, in its language, in at most 45 words of plain text.
+ const there=await sync(),reach=S.rules.filter((r)=>r.scope==='topic'||applies(r,c));let a=null;
+ if(db)try{if(!there)throw new Error(trouble);a=await db('ask',{chat:id,text:t,talk:L.filter((m)=>m.k==='me'||m.k==='text').slice(-7,-1).map((m)=>[m.k==='me'?'user':'you',m.t])})}catch(e){a={reply:e.message}}
+ else if(ai)try{a=await ai.json(`You are ${c.agent}, in ${c.project?`the coding project ${c.project}`:`a chat called "${c.name}"`}. Reply to the user's message briefly, in its language, in at most 45 words of plain text.
 You remember these rules and preferences: ${JSON.stringify(reach.map((r)=>({id:r.id,rule:r.text,only_if_about:r.scope==='topic'?r.topic:undefined})))}. Follow every one that applies. Ignore one whose only_if_about does not match this message. If the user asks for something that breaks one, do not do it: say in everyday words which rule stands in the way. Never write an id. You cannot edit files or book anything; describe what you would do.
 If the message states a lasting preference or rule of the user's, give it in "preference" as a short label in the language of the message, at most 7 words, no full stop, never starting with "User", such as "Prefers window seats" or "Never use npm", the one everyday topic it belongs to (a plain lowercase noun, such as flights, cars or styling) in "topic", and the likeliest place in "guess": "topic", "here" or "all". Otherwise "preference" is "". Do not ask in the reply where to remember it.
 Recent talk: ${JSON.stringify(L.filter((m)=>m.k==='me'||m.k==='text').slice(-7,-1).map((m)=>[m.k==='me'?'user':'you',m.t]))}
@@ -225,13 +237,14 @@ function start(state){
  if(state?.logs)S=state;else try{S=JSON.parse(localStorage.getItem(KEY))||S}catch{}
  for(const id in S.logs)S.logs[id]=S.logs[id].filter((m)=>m.k!=='dots');
  S.rules.forEach((r,i)=>{r.p??=i%6});S.c??=S.rules.length-1;
- seen=1e6;render();
+ seen=1e6;render();$('memlog').hidden=!db;
+ if(db){sync().then((ok)=>{if(ok&&!S.rules.length&&!Object.keys(S.logs).length)S=fresh();if(!busy)render()});return}
  window.claude?.use?.('sample').then((s)=>{ai=s;render()}).catch(()=>{});
 }
 $('f').onsubmit=(e)=>{e.preventDefault();const s=$('say'),t=s.value.trim();if(!t||busy)return;const n=todo(),scripted=n?.[0]===S.on&&t===PLAY[S.on][n[1]].say;delete s.dataset.typed;s.value='';scripted?play(...n):own(t)};
 $('say').oninput=(e)=>{e.target.value?e.target.dataset.typed=1:delete e.target.dataset.typed;grow()};
 $('say').onkeydown=(e)=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('f').requestSubmit()}};
-$('reset').onclick=()=>{if(busy)return;S=fresh();pop='';beat=0;seen=0;delete $('say').dataset.typed;render()};
+$('reset').onclick=()=>{if(busy)return;S=fresh();tell('reset');pop='';beat=0;seen=0;delete $('say').dataset.typed;render()};
 const reach=(b)=>{const c=chat(S.on),k=b.closest('.ask');return k?{...asked(log()[+k.dataset.i],c),scope:b.dataset.scope}:{...find(pop),scope:b.dataset.scope}};
 const choice=(e)=>busy?null:e.target.closest?.('.opt');
 for(const [on,off] of [['mouseover','mouseout'],['focusin','focusout']]){document.addEventListener(on,(e)=>{const b=choice(e);if(b&&(on!=='focusin'||b.matches(':focus-visible')))wet(reach(b))});document.addEventListener(off,(e)=>{const b=choice(e);if(b&&!b.contains(e.relatedTarget))wet()})}
@@ -242,13 +255,13 @@ document.addEventListener('click',(e)=>{
  if(pop&&!e.target.closest('#pop')&&!b?.dataset.pop){pop='';if(!b){render();return}}
  if(!b||busy||b.id==='send')return;
  if(b.dataset.chat){S.on=b.dataset.chat;delete $('say').dataset.typed;seen=1e6;render();document.querySelector('nav [aria-current=true]').scrollIntoView({block:'nearest',inline:'center',behavior:still?'auto':'smooth'})}
- else if(b.dataset.pop){pop=pop===b.dataset.pop?'':b.dataset.pop;render();$('pop')?.querySelector('[aria-pressed=true]').focus({preventScroll:true})}
+ else if(b.dataset.pop){pop=pop===b.dataset.pop?'':b.dataset.pop;if(pop==='log'){entries=null;tail.then(()=>db('log')).then((x)=>entries=x,()=>entries=[]).then(()=>{if(pop==='log'&&!busy)render()})}render();$('pop')?.querySelector('[aria-pressed=true]')?.focus({preventScroll:true})}
  else if(b.id==='again'){const i=log().filter((m)=>m.play!=null).map((m)=>m.play);S.logs[S.on]=[];seen=0;(async()=>{for(const k of i)await play(S.on,k)})()}
- else if(b.dataset.forget){S.rules=S.rules.filter((r)=>r.id!==b.dataset.forget);pop='';render()}
+ else if(b.dataset.forget){tell('forget',{id:b.dataset.forget});S.rules=S.rules.filter((r)=>r.id!==b.dataset.forget);pop='';render()}
  else if(b.dataset.scope&&b.closest('.ask')){const L=log(),i=+b.closest('.ask').dataset.i,m=L[i],c=chat(S.on);let r=null;
-  if(b.dataset.scope!=='no'){if(m.key)S.rules=S.rules.filter((x)=>x.key!==m.key);r={...asked(m,c),id:'r'+ ++S.n,key:m.key,scope:b.dataset.scope,from:label(c)};S.rules.push(r)}
+  if(b.dataset.scope!=='no'){if(m.key)S.rules=S.rules.filter((x)=>x.key!==m.key);r={...asked(m,c),id:newId(),key:m.key,scope:b.dataset.scope,from:label(c)};S.rules.push(r);tell('keep',{...r,chat:c.id})}
   L[i]={k:'kept',r:r?.id??null};seen=i;const p=L.find((x)=>x.play!=null);if(p&&(S.on==='car'||S.on==='shopA'))p.sig=sig(c);render();if(r)settle(r)}
- else if(b.dataset.scope){const r=find(pop),was=r.id;r.scope=b.dataset.scope;r.id='r'+ ++S.n;pop=r.id;for(const id in S.logs)for(const m of S.logs[id])if(m.r===was)m.r=r.id;touch();render();settle(r)}
+ else if(b.dataset.scope){const r=find(pop);r.scope=b.dataset.scope;tell('move',{id:r.id,scope:r.scope});touch();render();settle(r)}
 });
 document.addEventListener('keydown',(e)=>{if(e.key==='Escape'&&pop){pop='';render()}});
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start();

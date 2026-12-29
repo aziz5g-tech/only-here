@@ -14,7 +14,7 @@ if (cmd === 'hook') {
   const { hook } = await import('../src/hook.js');
   const r = await hook(arg, JSON.parse(s)); if (r) console.log(JSON.stringify(r));
 } else if (cmd === 'mcp') (await import('../src/mcp.js')).serve({ agent: arg });
-else if (cmd === 'serve') await import('../src/serve.js');
+else if (cmd === 'serve') (await import('../src/serve.js')).start();
 else if (cmd === 'rules') {
   const { Rules } = await import('../src/rules.js'), { place } = await import('../src/reach.js');
   for (const r of await new Rules().all()) console.log(`${r.id}  ${r.text}  (${place(r)}${r.check ? ', checked' : ''}, said in ${r.from})`);

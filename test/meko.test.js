@@ -7,7 +7,7 @@ import { createInterface } from 'node:readline';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 const tmp = mkdtempSync(join(tmpdir(), 'oh-')); process.env.ONLY_HERE_HOME = join(tmp, 'home'); process.env.ONLY_HERE_PACK = `only-here-test-${Date.now()}`;
-const { Rules } = await import('../src/rules.js'), { hook } = await import('../src/hook.js'), { call } = await import('../src/meko.js');
+const { project, Rules } = await import('../src/rules.js'), { hook } = await import('../src/hook.js'), { call } = await import('../src/meko.js');
 const shop = join(tmp, 'a', 'shop'), blog = join(tmp, 'blog'), twin = join(tmp, 'b', 'shop'); for (const d of [shop, blog, twin]) mkdirSync(d, { recursive: true });
 const bin = new URL('../bin/only-here.js', import.meta.url).pathname, R = new Rules();
 after(async () => { const c = (await call('conversation_create', { agent_id: 'only-here', title: 'x', session_id: 'only-here-desk' })).id; await call('datapack_delete', { datapack_id: await R.pack(), conversation_id: c }); });
@@ -33,7 +33,7 @@ test('told once in Claude Code, kept by Codex in the same project, absent from t
   assert.doesNotMatch(JSON.stringify(await hook('codex', { hook_event_name: 'UserPromptSubmit', prompt: 'fix the css style', cwd: blog, session_id: 's4' })), /main\.css/);
 });
 test('the stop is in Meko as a trace with its reason', async () => {
-  const at = await R.talk('trace-s2', 'codex:shop', 'trace'); const { messages } = await call('conversation_get', { ...at, include_messages: true });
+  const at = await R.talk(`trace-s2-${project(shop).id}`, 'codex:shop', 'trace'); const { messages } = await call('conversation_get', { ...at, include_messages: true });
   assert.equal(messages.length, 1); assert.match(JSON.stringify(messages[0]), /stopped/); assert.match(JSON.stringify(messages[0]), /would change main\.css/);
 });
 test('moving it everywhere reaches the blog, forgetting it frees everyone', async () => {

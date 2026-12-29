@@ -89,7 +89,7 @@ export class Rules {
   }
   // Why something was stopped: the action, the verdict, the rule and who said it, in the agent's own trace.
   async trace({ agent, here, chat, tried, verdict, rule, why }) {
-    const at = await this.talk(`trace-${chat ?? 'none'}`, `${agent}:${here.project?.name ?? 'none'}`, `${agent} in ${here.project?.name ?? 'a folder'}`);
+    const at = await this.talk(`trace-${chat ?? 'none'}-${here.project?.id ?? ''}`, `${agent}:${here.project?.name ?? 'none'}`, `${agent} in ${here.project?.name ?? 'a folder'}`);
     return call('conversation_add_message', { ...at, input: tried, output: verdict, reasoning: `${rule.text}. ${why}. Said in ${rule.from}.`, seed: randomUUID(), metadata: JSON.stringify({ type: 'verdict', verdict, rule: rule.id, why, project: here.project?.id }) });
   }
 }
