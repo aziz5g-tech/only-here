@@ -8,7 +8,7 @@ Only Here asks one short question when you state a rule or a preference: **where
 
 ## Try it with your agents
 
-You need Node 20 or newer, and Claude Code or Codex.
+You need Node 22.13 or newer (Meko’s engine asks for it), and Claude Code or Codex.
 
 1. Install Meko and start it. It runs on your computer and needs no account.
 
