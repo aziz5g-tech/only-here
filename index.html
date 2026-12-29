@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Only Here</title>
+<meta name="claude:search" content="Clickable prototype of a memory for AI chats and coding agents. When a preference comes up, the agent asks where it belongs: everywhere, only in this chat or project, or whenever one topic comes up. Looks like a calm Mac app window over a painted dusk landscape, with chats on the left and what each chat remembers on the right. Also: scoped memory, agent rules, preference manager.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--sky1:light-dark(#8fb6c9,#14202f);--sky2:light-dark(#f6d9c2,#4a3a4c);--h1:light-dark(#c79a8e,#372f42);--h2:light-dark(#8a7484,#262638);--h3:light-dark(#4d5570,#181d2e);
+--win:light-dark(#fff,#1f2126);--side:light-dark(#f3f0ee,#282a30);--ink:light-dark(#22242b,#eeeef1);--dim:light-dark(#62646e,#a6a8b3);--line:light-dark(#e5e1de,#383b43);--soft:light-dark(#f5f3f1,#2a2d34);
+--me:light-dark(#2f6f8f,#3b7f9f);--go:light-dark(#2f6f8f,#8cc7e0);--on:light-dark(#fff,#10202a);--stop:light-dark(#b3372f,#ff9b90);--stopbg:light-dark(#fcebe7,#46282a);--ok:light-dark(#4b6b3c,#a9cf93);
+--all:#3f7fb0;--here:#c8743c;--topic:#8262a8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,Figtree,"Segoe UI",sans-serif;background:var(--sky2);overflow:hidden}
+#wall{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:start;padding:0}
+:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+#app{height:100%;display:grid;grid-template-columns:232px minmax(0,1fr) 290px;grid-template-rows:auto minmax(0,1fr);max-width:1280px;margin:auto;padding:clamp(12px,3.4vh,36px) 24px;filter:none}
+header{grid-column:1/-1;display:flex;align-items:center;gap:10px;height:50px;padding:0 16px;background:var(--side);border-radius:14px 14px 0 0;border-bottom:1px solid var(--line)}
+header i{width:12px;height:12px;border-radius:50%;background:#ed6a5e}header i+i{background:#f4bf4f}header i+i+i{background:#61c554}
+header h1{font-size:15px;font-weight:600;margin:0 auto}header button{font-size:14px;color:var(--dim);min-height:44px}
+nav{background:var(--side);padding:10px;overflow:auto;border-radius:0 0 0 14px;border-inline-end:1px solid var(--line)}
+nav h2,aside h2{font-size:13px;font-weight:600;color:var(--dim);margin:14px 8px 4px}nav h2:first-child{margin-top:4px}
+nav button{display:flex;align-items:center;gap:9px;width:100%;min-height:44px;padding:5px 9px;border-radius:9px;font-size:15px;line-height:1.25}
+nav button[aria-current=true]{background:light-dark(#dfd9d6,#3b3f49)}nav button span{flex:1}nav small{display:block;font-size:13px;color:var(--dim)}
+nav b{width:9px;height:9px;border-radius:50%;background:var(--here);flex:none}
+main{background:var(--win);display:grid;grid-template-rows:minmax(0,1fr) auto}
+#log{overflow:auto;padding:22px clamp(16px,3vw,34px) 12px;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}
+#log>*{flex:none;max-width:560px}
+.me{align-self:flex-end;background:var(--me);color:#fff;padding:9px 14px;border-radius:18px 18px 5px 18px;max-width:82%!important}
+.it{align-self:flex-start;overflow-wrap:anywhere}
+.who{font-size:13px;color:var(--dim);margin-bottom:-8px}
+.used{font-size:14px;color:var(--dim);display:flex;gap:7px;align-items:flex-start}
+.ic{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;flex:none;color:#fff}.ic svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.all{background:var(--all)}.project,.chat{background:var(--here)}.topic{background:var(--topic)}
+.ask{width:100%;background:var(--soft);border-radius:16px;padding:14px 14px 8px;box-shadow:0 1px 2px #0002}
+.ask p{margin:0 0 10px;font-weight:600}.ask p span{display:block;font-weight:400;font-size:14px;color:var(--dim)}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.opts button{background:var(--win);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:15px;line-height:1.3;font-weight:600;display:grid;gap:7px;align-content:start}
+.opts button:hover{border-color:var(--go)}.opts .guess{border:2px solid var(--go);padding:9px}.opts small{font-weight:400;font-size:13px;color:var(--dim)}
+.quiet{font-size:14px;color:var(--dim);min-height:40px;padding:0 4px}.quiet:hover{color:var(--ink)}
+.edit{width:100%;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+.edit header{all:unset;display:flex;justify-content:space-between;gap:10px;padding:8px 12px;background:var(--soft);font-weight:600}
+.edit pre{margin:0;padding:10px 12px;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-x:auto}
+.edit .state{color:var(--ok)}.edit.stop{border-color:var(--stop)}.edit.stop .state{color:var(--stop)}.edit.stop pre{text-decoration:line-through;color:var(--dim)}
+.why{padding:10px 12px;background:var(--stopbg);line-height:1.45}.why b{display:block;font-size:15px}
+.next{align-self:flex-start;background:var(--go);color:var(--on);border-radius:22px;padding:9px 18px;min-height:44px;font-weight:600;font-size:15px;margin-top:4px}
+.empty{margin:auto;text-align:center;color:var(--dim);max-width:360px!important}.empty strong{display:block;color:var(--ink);font-size:22px;line-height:1.2;margin-bottom:6px}
+form{display:flex;gap:8px;padding:10px clamp(12px,3vw,30px) 6px}
+textarea{flex:1;font:inherit;color:inherit;background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:9px 15px;resize:none;height:44px;field-sizing:content;max-height:110px}
+form button{width:44px;height:44px;border-radius:50%;background:var(--go);color:var(--on);display:grid;place-items:center;flex:none}form button:disabled{opacity:.4}
+form svg{width:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#note{font-size:13px;color:var(--dim);margin:0;padding:0 clamp(16px,3vw,34px) 10px}
+aside{background:var(--win);border-inline-start:1px solid var(--line);border-radius:0 0 14px 0;padding:8px 12px 16px;overflow:auto}
+aside h2{margin:12px 4px 6px;color:var(--ink);font-size:15px}aside section>p{margin:0 4px;font-size:14px;color:var(--dim)}
+.m{display:grid;grid-template-columns:20px minmax(0,1fr);gap:3px 9px;padding:10px;border-radius:12px;background:var(--soft);margin-bottom:8px;font-size:15px;line-height:1.35}
+.m>div small{display:block;font-size:13px;color:var(--dim);margin-top:2px}
+.m.out{background:none;border:1px dashed var(--line)}.m.out .ic{opacity:.55}.m.out>div{color:var(--dim)}
+.m select{grid-column:2;font:inherit;font-size:14px;color:inherit;background:var(--win);border:1px solid var(--line);border-radius:8px;min-height:36px;width:100%;padding:0 6px}
+.m .quiet{grid-column:2;justify-self:start;min-height:32px;padding:0}
+.dots{color:var(--dim)}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}.new{animation:in .28s ease-out}
+@media(max-width:980px){#app{grid-template-columns:200px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;padding:12px}aside{grid-column:1/-1;max-height:30vh;border-radius:0 0 14px 14px;border-top:1px solid var(--line);border-inline:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0 14px;align-items:start}nav{border-radius:0}}
+@media(max-width:640px){#app{padding:0;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto}header{border-radius:0}header i{display:none}header h1{margin:0;margin-inline-end:auto}
+nav{display:flex;gap:6px;padding:8px 12px;border:0;border-bottom:1px solid var(--line);scrollbar-width:none}nav h2{display:none}nav button{width:auto;flex:none;background:var(--win)}
+aside{border-radius:0;max-height:34vh;padding:4px 12px 10px}aside.shut{overflow:hidden}aside.shut>:not(:first-child){display:none}
+.opts{grid-template-columns:minmax(0,1fr)}.opts button{grid-template-columns:20px minmax(0,1fr);gap:0 10px;padding:9px 12px}.opts .guess{padding:8px 11px}.opts small{grid-column:2}}
+#toggle{display:none;width:100%;min-height:44px;font-size:15px;font-weight:600}@media(max-width:640px){#toggle{display:flex;justify-content:space-between;align-items:center}}
+@media(prefers-reduced-motion:reduce){.new{animation:none}}
+</style>
+</head>
+<body>
+<svg id="wall" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="s" x2="0" y2="1"><stop style="stop-color:var(--sky1)"/><stop offset=".8" style="stop-color:var(--sky2)"/></linearGradient></defs><path fill="url(#s)" d="M0 0h1200v800H0z"/><path fill="var(--h1)" d="M0 560q160-120 330-60t300-60 260 60 310-90v390H0z"/><path fill="var(--h2)" d="M0 650q220-110 420-30t380-50 400 20v210H0z"/><path fill="var(--h3)" d="M0 730q300-90 560-20t640-60v150H0z"/></svg>
+<div id="app">
+<header><i></i><i></i><i></i><h1>Only Here</h1><button id="reset">Start over</button></header>
+<nav id="nav" aria-label="Chats"></nav>
+<main><div id="log" aria-live="polite"></div><div><form id="f"><textarea id="say" rows="1" aria-label="Message"></textarea><button id="send" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></form><p id="note"></p></div></main>
+<aside id="mem" class="shut"></aside>
+</div>
+<script>
+{
+const $=(i)=>document.getElementById(i),esc=(s)=>String(s??'').replace(/[&<>"']/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const G={all:'<circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2c4 4 4 8 0 12M8 2c-4 4-4 8 0 12"/>',project:'<path d="M2 12.500V4h4l1.500 2H14v6.500z"/>',chat:'<path d="M2 3h12v8H7l-3 3v-3H2z"/>',topic:'<path d="M2 2h6l6 6-6 6-6-6z"/><path d="M5.200 5.200v.1"/>'};
+const icon=(s)=>`<span class="ic ${s}"><svg viewBox="0 0 16 16">${G[s]}</svg></span>`;
+const CHATS=[
+ {id:'car',name:'Choosing a car',agent:'Claude',group:'Chats',topic:'cars'},
+ {id:'trip',name:'Weekend trip',agent:'Claude',group:'Chats',topic:'cars'},
+ {id:'room',name:'Living room',agent:'Claude',group:'Chats',topic:'home'},
+ {id:'shopA',name:'Claude Code',agent:'Claude Code',project:'Shop',group:'Shop project',topic:'styling'},
+ {id:'shopB',name:'Codex',agent:'Codex',project:'Shop',group:'Shop project',topic:'styling'},
+ {id:'blog',name:'Codex',agent:'Codex',project:'Blog',group:'Blog project',topic:'styling'}];
+const chat=(id)=>CHATS.find((c)=>c.id===id),label=(c)=>c.project?`${c.agent}, ${c.project}`:c.name;
+const text=(t)=>({k:'text',t}),used=(r)=>({k:'used',r:r.id,t:r.text,where:r.from});
+const edit=(file,code,stop)=>({k:'edit',file,code,stop:stop&&{t:stop.text,from:stop.from}});
+// Every answer is worked out from the rules that reach this chat, so a different choice gives a different ending.
+const PLAY={
+ car:[{say:'I love red cars. What should I look at under $30,000?',run:()=>[text('Three to test drive: the Mazda3, the Honda Civic and the Toyota Corolla. All three come in a good red.'),{k:'ask',pref:'Likes red cars',key:'red',topic:'cars',guess:'topic'}]}],
+ trip:[{say:'Find me a rental car for Friday.',run:(r)=>r.red?[used(r.red),text('There is a red Mazda3 for Friday at $48 a day. A white Corolla is $41 if price matters more.')]:[text('There is a white Corolla for Friday at $41 a day, and a red Mazda3 at $48. Do you have a colour in mind?')]}],
+ room:[{say:'Which colour should the new sofa be?',run:(r)=>r.red?[used(r.red),text('You like red cars, so how about a red sofa?'),{k:'hint',t:'That came from a talk about cars. Move it to “cars” in the memory list, then ask again.'}]:[text('A warm grey or a soft olive is easy to live with. Is the room bright, and what colour are the walls?')]}],
+ shopA:[{say:'We use Tailwind here. Never edit main.css.',run:()=>[text('Understood. I will style with Tailwind classes and leave main.css alone.'),{k:'ask',pref:'Never edit main.css, use Tailwind',key:'css',topic:'styling',guess:'project'}]}],
+ shopB:[{say:'Make the buy button green.',run:(r)=>r.css?[used(r.css),edit('BuyButton.jsx','- className="bg-gray-800"\n+ className="bg-green-600"'),text('The button is green, using a Tailwind class. main.css is untouched.')]:[edit('main.css','+ .buy { background: green }'),text('The button is green. I added a rule to main.css.'),{k:'hint',t:'Codex was never told about main.css. Change where that rule applies, then ask again.'}]},
+  {say:'The header is too tall. Quick fix, please.',run:(r)=>r.css?[edit('main.css','+ header { height: 56px !important }',r.css),text('I tried the shortcut and it was stopped, so I did it the way you asked.'),edit('Header.jsx','- className="h-24"\n+ className="h-14"')]:[edit('main.css','+ header { height: 56px !important }'),text('The header is shorter. I forced it in main.css.')]}],
+ blog:[{say:'Make the links blue.',run:(r)=>r.css?[edit('main.css','+ a { color: blue }',r.css),text('I could not edit main.css, and this blog has no Tailwind. What should I do?'),{k:'hint',t:'The blog is only main.css, so the shop’s rule gets in the way. Change where it applies, then ask again.'}]:[edit('main.css','+ a { color: blue }'),text('Links are blue. This project keeps its styles in main.css, so I changed it there.')]}]};
+const STORY=[['car',0],['trip',0],['room',0],['shopA',0],['shopB',0],['shopB',1],['blog',0]];
+const LEAD={trip:'Now talk about cars somewhere else',room:'Now ask about something that isn’t a car',shopA:'Now give a coding agent a rule',shopB:'Now open another agent, same project',blog:'Now open a different project'};
+const KEY='only-here-1',fresh=()=>({on:'car',rules:[],logs:{},done:[],n:0});
+let S=fresh(),busy=false,ai=null,seen=0,open=false;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}window.claude?.hot?.snapshot?.(()=>S)};
+const log=(id=S.on)=>S.logs[id]??=[];
+const applies=(r,c)=>r.scope==='all'||r.scope==='project'&&r.project===c.project||r.scope==='chat'&&r.chat===c.id||r.scope==='topic'&&r.topic===c.topic;
+const byKey=(c)=>Object.fromEntries(S.rules.filter((r)=>r.key&&applies(r,c)).map((r)=>[r.key,r]));
+const place=(r)=>({all:'Everywhere',project:`Only in ${r.project}`,chat:`Only in “${chat(r.chat).name}”`,topic:`When it’s about ${r.topic}`}[r.scope]);
+const todo=()=>STORY.find(([c,i])=>!S.done.includes(c+i));
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,wait=(ms)=>new Promise((ok)=>setTimeout(ok,still?0:ms));
+
+function opts(c,topic,guess){
+ const here=c.project?['project',`Only in ${c.project}`,'Every agent in this project']:['chat','Only this chat','Nothing leaves this chat'];
+ return [['topic',`When it’s about ${topic}`,'In any chat'],here,['all','Everywhere','Every chat and project']].map(([s,a,b])=>`<button data-scope="${s}" class="${s===guess?'guess':''}">${icon(s)}<span>${esc(a)}</span><small>${esc(b)}</small></button>`).join('');
+}
+function item(m,i,c){
+ const cls=i>=seen?' new':'';
+ if(m.k==='me')return `<div class="me${cls}">${esc(m.t)}</div>`;
+ if(m.k==='text')return `<div class="it${cls}">${esc(m.t)}</div>`;
+ if(m.k==='dots')return '<div class="it dots">Thinking…</div>';
+ if(m.k==='hint')return `<div class="used${cls}">${esc(m.t)}</div>`;
+ if(m.k==='used'){const r=S.rules.find((x)=>x.id===m.r);return `<div class="used${cls}">${icon(r?.scope??'all')}<span>Remembered: ${esc(m.t)}. You said it in ${esc(m.where)}.</span></div>`}
+ if(m.k==='kept'){const r=S.rules.find((x)=>x.id===m.r);return `<div class="used${cls}">${r?icon(r.scope):''}<span>${r?`Saved: ${esc(r.text)}. ${esc(place(r))}.`:'Not saved.'}</span></div>`}
+ if(m.k==='edit')return `<div class="edit${m.stop?' stop':''}${cls}"><header><span>${esc(m.file)}</span><span class="state">${m.stop?'Stopped before saving':'Saved'}</span></header><pre>${esc(m.code)}</pre>${m.stop?`<div class="why"><b>${esc(m.stop.t)}</b>Your rule, from ${esc(m.stop.from)}.</div>`:''}</div>`;
+ if(m.k==='ask')return `<div class="ask${cls}" data-i="${i}"><p>${esc(m.pref)}<span>Where should I remember this?</span></p><div class="opts">${opts(c,m.topic,m.guess)}</div><button class="quiet" data-scope="no">Don’t save</button></div>`;
+ return '';
+}
+function render(){
+ const c=chat(S.on),L=log(),next=todo(),ask=L.some((m)=>m.k==='ask');
+ let g='';
+ $('nav').innerHTML=CHATS.map((x)=>`${x.group!==g?`<h2>${g=x.group}</h2>`:''}<button data-chat="${x.id}" aria-current="${x.id===S.on}"><span>${esc(x.name)}${x.project?`<small>${x.project}</small>`:''}</span>${next?.[0]===x.id&&x.id!==S.on?'<b title="Next"></b>':''}</button>`).join('');
+ const mine=next?.[0]===S.on,old=!busy&&!ask&&L.some((m)=>m.play!=null&&m.sig!==sig(c));
+ let end='';
+ if(!busy&&!ask&&L.length){
+  if(old)end='<button class="next" id="again">Memory changed. Ask again</button>';
+  else if(next&&!mine)end=`<button class="next" data-chat="${next[0]}">${LEAD[next[0]]??'Back to the next chat'}</button>`;
+  else if(!next&&S.on==='blog'&&!L.some((m)=>m.k==='hint'))end='<div class="used">That’s the whole idea. Change where a rule applies in the list and ask again, or type your own.</div>';
+ }
+ $('log').innerHTML=(L.length?`<div class="who">${esc(label(c))}</div>`+L.map((m,i)=>item(m,i,c)).join('')+end:`<div class="empty"><strong>${S.done.length?esc(label(c)):'It asks where a preference belongs, then keeps it there'}</strong>${!S.done.length?'Send the message below to begin.':c.project?'A new session. It starts knowing only what belongs here.':'A new chat. It starts knowing only what belongs here.'}</div>`);
+ seen=L.length;$('log').scrollTop=1e6;
+ const inn=S.rules.filter((r)=>applies(r,c)),out=S.rules.filter((r)=>!applies(r,c));
+ const row=(r,o)=>`<div class="m${o?' out':''}" data-r="${r.id}">${icon(r.scope)}<div>${esc(r.text)}<small>${o?esc(place(r)):`You said it in ${esc(r.from)}`}</small></div>${o?'':`<select id="s${r.id}" aria-label="Where ${esc(r.text)} applies">${[['topic',`When it’s about ${r.topic}`],r.project?['project',`Only in ${r.project}`]:['chat',`Only in “${chat(r.chat).name}”`],['all','Everywhere']].map(([v,t])=>`<option value="${v}"${v===r.scope?' selected':''}>${esc(t)}</option>`).join('')}</select><button class="quiet" data-forget="${r.id}">Forget</button>`}</div>`;
+ $('mem').className=open?'':'shut';
+ $('mem').innerHTML=`<button id="toggle" aria-expanded="${open}"><span>Used here: ${inn.length}. Kept out: ${out.length}</span><span>${open?'Hide':'Show'}</span></button><section><h2>Used in this chat</h2>${inn.map((r)=>row(r)).join('')||'<p>Nothing yet.</p>'}</section><section>${out.length?`<h2>Kept out of this chat</h2>${out.map((r)=>row(r,1)).join('')}`:''}</section>`;
+ const s=$('say');if(!busy&&!s.dataset.typed)s.value=mine&&!ask?PLAY[S.on][next[1]].say:'';
+ s.placeholder=ask?'Choose where to remember it first':`Message ${c.agent}`;s.disabled=ask;$('send').disabled=busy||ask;
+ $('note').textContent=ai?'Example chats. What you type yourself is answered by Claude.':'Example chats. Try a sentence of your own, such as “I prefer window seats”.';
+ save();
+}
+const sig=(c)=>S.rules.filter((r)=>applies(r,c)).map((r)=>r.id).join();
+async function play(id,i){
+ const c=chat(id),L=log(id),p=PLAY[id][i];busy=true;
+ L.push({k:'me',t:p.say,play:i,sig:null});L.push({k:'dots'});render();await wait(650);L.pop();
+ for(const m of p.run(byKey(c))){L.push(m);if(S.on===id)render();await wait(m.k==='edit'?800:450)}
+ L.find((m)=>m.play===i).sig=sig(c);if(!S.done.includes(id+i))S.done.push(id+i);busy=false;render();
+}
+const GUESS=[[/seat|flight|hotel|trip/i,'travel'],[/car|drive/i,'cars'],[/css|colou?r|font|button|style/i,'styling'],[/food|eat|coffee|meal|allerg/i,'food'],[/test|commit|code|npm|pnpm/i,'code']];
+async function own(t){
+ const id=S.on,c=chat(id),L=log(id);busy=true;L.push({k:'me',t},{k:'dots'});render();
+ const reach=S.rules.filter((r)=>r.scope==='topic'||applies(r,c));let a=null;
+ if(ai)try{a=await ai.json(`You are ${c.agent}, in ${c.project?`the coding project ${c.project}`:`a chat called "${c.name}"`}. Reply to the user's message briefly, in its language, in at most 45 words of plain text.
+You remember these rules and preferences: ${JSON.stringify(reach.map((r)=>({id:r.id,rule:r.text,only_if_about:r.scope==='topic'?r.topic:undefined})))}. Follow every one that applies. Ignore one whose only_if_about does not match this message. If the user asks for something that breaks one, do not do it: say which rule stands in the way. You cannot edit files or book anything; describe what you would do.
+If the message states a lasting preference or rule of the user's, give it as a short sentence in "preference", the one everyday topic it belongs to (one or two lowercase words) in "topic", and the likeliest place in "guess": "topic", "here" or "all". Otherwise "preference" is "". Do not ask in the reply where to remember it.
+Recent talk: ${JSON.stringify(L.filter((m)=>m.k==='me'||m.k==='text').slice(-7,-1).map((m)=>[m.k==='me'?'user':'you',m.t]))}
+Message: ${JSON.stringify(t)}
+Answer only as JSON: {"reply":"","used":["ids of rules you followed"],"preference":"","topic":"","guess":""}`,{cache:false})}catch(e){if(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(e?.code))ai=null;else a={reply:'I couldn’t answer just now. Try again in a moment.'}}
+ L.pop();
+ if(!a){const p=/\b(i (like|love|prefer|hate|want|don.t like)|always|never|don.t|avoid|use only)\b/i.test(t);a={reply:p?'Got it.':'In this view I only listen for preferences. Tell me something you like, or a rule to follow.',preference:p?t.replace(/[.!\s]+$/,''):'',topic:GUESS.find(([x])=>x.test(t))?.[1]??'this',guess:c.project?'here':'topic'}}
+ for(const u of [].concat(a.used??[])){const r=reach.find((x)=>x.id===u);if(r)L.push(used(r))}
+ L.push(text(String(a.reply??'')));
+ if(a.preference)L.push({k:'ask',pref:String(a.preference),topic:String(a.topic||'this'),guess:a.guess==='all'?'all':a.guess==='here'?(c.project?'project':'chat'):'topic'});
+ busy=false;render();
+}
+function start(state){
+ if(state?.logs)S=state;else try{S=JSON.parse(localStorage.getItem(KEY))||S}catch{}
+ for(const id in S.logs)S.logs[id]=S.logs[id].filter((m)=>m.k!=='dots');
+ seen=1e6;render();
+ window.claude?.use?.('sample').then((s)=>{ai=s;render()}).catch(()=>{});
+}
+$('f').onsubmit=(e)=>{e.preventDefault();const s=$('say'),t=s.value.trim();if(!t||busy)return;const n=todo(),scripted=n?.[0]===S.on&&t===PLAY[S.on][n[1]].say;delete s.dataset.typed;s.value='';scripted?play(...n):own(t)};
+$('say').oninput=(e)=>{e.target.value?e.target.dataset.typed=1:delete e.target.dataset.typed};
+$('say').onkeydown=(e)=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('f').requestSubmit()}};
+$('reset').onclick=()=>{if(busy)return;S=fresh();seen=0;delete $('say').dataset.typed;render()};
+document.addEventListener('click',(e)=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id==='toggle'){open=!open;render();return}
+ if(busy)return;
+ if(b.dataset.chat){S.on=b.dataset.chat;delete $('say').dataset.typed;seen=1e6;render();document.querySelector('nav [aria-current=true]').scrollIntoView({block:'nearest',inline:'nearest'})}
+ else if(b.id==='again'){const L=log(),i=L.filter((m)=>m.play!=null).map((m)=>m.play);S.logs[S.on]=[];seen=0;(async()=>{for(const k of i)await play(S.on,k)})()}
+ else if(b.dataset.forget){S.rules=S.rules.filter((r)=>r.id!==b.dataset.forget);render()}
+ else if(b.dataset.scope){const L=log(),i=+b.closest('.ask').dataset.i,m=L[i],c=chat(S.on);let id=null;
+  if(b.dataset.scope!=='no'){id='r'+ ++S.n;if(m.key)S.rules=S.rules.filter((r)=>r.key!==m.key);S.rules.push({id,text:m.pref,key:m.key,topic:m.topic,project:c.project,chat:c.id,scope:b.dataset.scope,from:label(c)})}
+  L[i]={k:'kept',r:id};seen=i;const p=L.find((x)=>x.play!=null);if(p&&(S.on==='car'||S.on==='shopA'))p.sig=sig(c);render()}
+});
+$('mem').onchange=(e)=>{if(busy)return;const r=S.rules.find((x)=>'s'+x.id===e.target.id);r.scope=e.target.value;r.id='r'+ ++S.n;for(const id of ['car','shopA'])for(const m of log(id)){if(m.play!=null)m.sig=sig(chat(id));if(m.k==='kept'&&S.rules.length&&m.r===e.target.id.slice(1))m.r=r.id}render()};
+if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start();
+}
+</script>
+</body>
+</html>
