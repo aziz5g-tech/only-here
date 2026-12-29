@@ -9,6 +9,7 @@ import { join } from 'node:path';
 const tmp = mkdtempSync(join(tmpdir(), 'oh-')); process.env.ONLY_HERE_HOME = join(tmp, 'home'); process.env.ONLY_HERE_PACK = `only-here-test-${Date.now()}`;
 const { project, Rules } = await import('../src/rules.js'), { hook } = await import('../src/hook.js'), { call } = await import('../src/meko.js');
 const shop = join(tmp, 'a', 'shop'), blog = join(tmp, 'blog'), twin = join(tmp, 'b', 'shop'); for (const d of [shop, blog, twin]) mkdirSync(d, { recursive: true });
+try { await call('conversation_create', { agent_id: 'only-here', title: 'x', session_id: 'only-here-desk' }); } catch (e) { console.error(`Meko cannot be used, so these tests did not run. ${e.message}`); process.exit(1); }
 const bin = new URL('../bin/only-here.js', import.meta.url).pathname, R = new Rules();
 after(async () => { const c = (await call('conversation_create', { agent_id: 'only-here', title: 'x', session_id: 'only-here-desk' })).id; await call('datapack_delete', { datapack_id: await R.pack(), conversation_id: c }); });
 // A small MCP client that answers the question as a person would.
