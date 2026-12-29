@@ -33,9 +33,16 @@ export class Rules {
     if (process.env.MEKO_DATAPACK) return process.env.MEKO_DATAPACK;
     const known = !fresh && seats()[slot('pack')]; if (known) return known;
     const desk = (await call('conversation_create', { agent_id: 'only-here', title: 'Only Here desk', session_id: 'only-here-desk' })).id;
-    const { datapacks } = await call('datapack_search', { conversation_id: desk, name: PACK });
-    const mine = datapacks.find((d) => d.datapack_name === PACK);
-    return sit(slot('pack'), mine?.datapack_id ?? (await call('datapack_create', { name: PACK, conversation_id: desk })).datapack_id);
+    // Newest first, so the last one is the first ever made. Everyone picks that one.
+    const first = async () => (await call('datapack_search', { conversation_id: desk, name: PACK, sort: 'created' })).datapacks.filter((d) => d.datapack_name === PACK).at(-1)?.datapack_id;
+    let id = await first();
+    if (!id) {
+      const made = (await call('datapack_create', { name: PACK, conversation_id: desk })).datapack_id;
+      await new Promise((ok) => setTimeout(ok, 700)); id = (await first()) ?? made; // lets the others' datapacks show up first
+      // Two agents started at the same moment: the later one drops its own empty datapack and joins the other.
+      if (id !== made) await call('datapack_delete', { datapack_id: made, conversation_id: desk }).catch(() => {});
+    }
+    return sit(slot('pack'), id);
   }
   async talk(session, agent, title, fresh) {
     const k = slot(`${session}|${agent}`), known = !fresh && seats()[k]; const datapack_id = await this.pack(fresh);
@@ -72,6 +79,8 @@ export class Rules {
     return this.ledger((at) => call('conversation_add_message', { ...at, input, output, seed: randomUUID(), metadata: JSON.stringify({ at: new Date().toISOString(), ...event }), ...more }));
   }
   async keep(rule) {
+    const same = (await this.all()).find((x) => x.text.toLowerCase() === rule.text.toLowerCase() && x.scope === rule.scope && x.project?.id === rule.project?.id && x.topic === rule.topic && x.chat === rule.chat);
+    if (same) return same;
     const r = { id: randomUUID().slice(0, 8), at: new Date().toISOString(), ...rule };
     // Also a Meko memory, tagged with its reach, so other tools can search it without crossing a border.
     const at = await this.talk(this.book, 'only-here', 'Rules and where they belong');

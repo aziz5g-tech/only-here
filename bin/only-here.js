@@ -34,5 +34,10 @@ else if (cmd === 'rules') {
   spawnSync(arg, ['mcp', 'remove', ...(arg === 'claude' ? ['--scope', 'user'] : []), 'only-here'], { stdio: 'ignore' });
   const r = spawnSync(arg, add, { encoding: 'utf8' });
   console.log(`Hooks written to ${file}.`); console.log(r.status === 0 ? 'Tools added.' : `Add the tools yourself: ${arg} ${add.join(' ')}`);
+  if (arg === 'codex' && r.status === 0) {
+    // The tool asks the person itself, so Codex does not need to ask first whether it may ask.
+    const toml = join(dirname(file), 'config.toml'), t = readFileSync(toml, 'utf8');
+    if (!/\[mcp_servers\.only-here\][^[]*default_tools_approval_mode/.test(t)) writeFileSync(toml, t.replace(/^\[mcp_servers\.only-here\]\s*$/m, '[mcp_servers.only-here]\ndefault_tools_approval_mode = "approve"'));
+  }
   if (arg === 'codex') console.log('Open codex once, type /hooks and trust the three only-here hooks. Codex skips them until you do.');
 } else console.log('only-here setup claude | setup codex | serve | rules | forget <id>');

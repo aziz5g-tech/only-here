@@ -3,7 +3,7 @@ import { project, Rules } from './rules.js';
 import { about, action, breaks, place, reaches } from './reach.js';
 
 const line = (r) => `- ${r.text} (${place(r)})`;
-const TELL = `When the user states a lasting preference or rule, or corrects you in a way that should hold later, call the "remember" tool of only-here with it. The tool asks the user where it belongs, so never choose for them and never save it anywhere else.`;
+const TELL = `When the user states a lasting preference or rule, or corrects you in a way that should hold later, call the "remember" tool of the only-here server with it (search your tools for "only-here remember" if you do not see it). The tool asks the user where it belongs, so never choose for them and never save it anywhere else.`;
 const out = (hookEventName, more) => ({ hookSpecificOutput: { hookEventName, ...more } });
 
 export async function hook(agent, e, rules = new Rules()) {

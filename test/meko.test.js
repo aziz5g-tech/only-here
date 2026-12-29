@@ -53,6 +53,11 @@ test('a "no" saves nothing, and a client without the question gets it to ask', a
   const before = (await R.all()).length, c = client('codex', shop, null, 'codex'); await c.init(); assert.match(await c.tool('remember', css), /chose not to save/); c.stop();
   const d = client('codex', shop, null, 'codex'); await d.init(false); assert.match(await d.tool('remember', css), /Not saved yet/); d.stop(); assert.equal((await R.all()).length, before);
 });
+test('two agents that start at the same moment share one memory', async () => {
+  const name = `only-here-race-${Date.now()}`, go = (h) => new Promise((ok) => { const p = spawn(process.execPath, ['-e', "import(process.argv[1]).then(async(m)=>console.log(await new m.Rules().pack()))", new URL('../src/rules.js', import.meta.url).href], { env: { ...process.env, ONLY_HERE_PACK: name, ONLY_HERE_HOME: join(tmp, h) } }); let o = ''; p.stdout.on('data', (d) => o += d); p.on('close', () => ok(o.trim())); });
+  const ids = await Promise.all(['h1', 'h2', 'h3'].map(go)); assert(ids[0]); assert.equal(new Set(ids).size, 1, ids.join());
+  const c = (await call('conversation_create', { agent_id: 'only-here', title: 'x', session_id: 'only-here-desk' })).id; await call('datapack_delete', { datapack_id: ids[0], conversation_id: c });
+});
 test('without Meko the person is told, never left to guess', async () => {
   const down = { all: async () => { throw new Error('down'); } };
   assert.equal((await hook('claude_code', edit(shop), down)).hookSpecificOutput.permissionDecision, 'ask'); assert.match((await hook('codex', edit(shop), down)).systemMessage, /not checked/);
