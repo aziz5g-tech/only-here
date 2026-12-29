@@ -3,163 +3,205 @@
 <head>
 <meta charset="utf-8">
 <title>Only Here</title>
-<meta name="claude:search" content="Clickable prototype of a memory for AI chats and coding agents. When a preference comes up, the agent asks where it belongs: everywhere, only in this chat or project, or whenever one topic comes up. Looks like a calm Mac app window over a painted dusk landscape, with chats on the left and what each chat remembers on the right. Also: scoped memory, agent rules, preference manager.">
+<meta name="claude:search" content="Clickable prototype of a memory for AI chats and coding agents. When a preference comes up, the agent asks where it belongs: everywhere, only in this chat or project, or whenever one topic comes up. Each preference is a colour, and the colour spreads over a small picture of the chats as far as it applies. Looks like a warm Mac app window over a painted dusk landscape. Also: scoped memory, agent rules, preference manager.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap">
 <style>
 :root{color-scheme:light dark;
---sky1:light-dark(#8fb6c9,#14202f);--sky2:light-dark(#f6d9c2,#4a3a4c);--h1:light-dark(#c79a8e,#372f42);--h2:light-dark(#8a7484,#262638);--h3:light-dark(#4d5570,#181d2e);
---win:light-dark(#fff,#1f2126);--side:light-dark(#f3f0ee,#282a30);--ink:light-dark(#22242b,#eeeef1);--dim:light-dark(#62646e,#a6a8b3);--line:light-dark(#e5e1de,#383b43);--soft:light-dark(#f5f3f1,#2a2d34);
---me:light-dark(#2f6f8f,#3b7f9f);--go:light-dark(#2f6f8f,#8cc7e0);--on:light-dark(#fff,#10202a);--stop:light-dark(#b3372f,#ff9b90);--stopbg:light-dark(#fcebe7,#46282a);--ok:light-dark(#4b6b3c,#a9cf93);
---all:#3f7fb0;--here:#c8743c;--topic:#8262a8}
+--sky1:light-dark(#e9a08a,#2a1d33);--sky2:light-dark(#fbdcae,#6b3d4c);--sun:light-dark(#fff3d3,#f0a27c);--h1:light-dark(#dc8f80,#54304a);--h2:light-dark(#a9667a,#3a2440);--h3:light-dark(#6b4767,#251a30);
+--win:light-dark(#fffaf3,#231c24);--side:light-dark(#fff2e4b8,#2b2230b0);--card:light-dark(#fff,#2f2630);--ink:light-dark(#35262d,#f6ece6);--dim:light-dark(#77636a,#bda9ae);--line:light-dark(#35262d1c,#f6ece622);--wash:light-dark(#a2543214,#f6ece612);--bar:light-dark(#7a433233,#f6ece62b);
+--btn:light-dark(#35262d,#f6ece6);--onbtn:light-dark(#fffaf3,#2a2027);
+--round:ui-rounded,"SF Pro Rounded",Nunito,system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.25,1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+.p0{--p:#cc4030;--n:#ff8a75}.p1{--p:#17786e;--n:#55cdbd}.p2{--p:#7a55bd;--n:#bd9cf5}.p3{--p:#96650a;--n:#eab64f}.p4{--p:#2c6fae;--n:#7fbdf5}.p5{--p:#b13b75;--n:#f58ebb}
+.p0,.p1,.p2,.p3,.p4,.p5{--pt:light-dark(var(--p),var(--n))}
+*{box-sizing:border-box;min-width:0}.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
 html,body{height:100%}
-body{margin:0;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,Figtree,"Segoe UI",sans-serif;background:var(--sky2);overflow:hidden}
+body{margin:0;color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,Nunito,"Segoe UI",sans-serif;background:var(--sky2);overflow:hidden;-webkit-font-smoothing:antialiased}
 #wall{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:start;padding:0}
-:focus-visible{outline:3px solid var(--go);outline-offset:2px}
-#app{height:100%;display:grid;grid-template-columns:232px minmax(0,1fr) 290px;grid-template-rows:auto minmax(0,1fr);max-width:1280px;margin:auto;padding:clamp(12px,3.4vh,36px) 24px;filter:none}
-header{grid-column:1/-1;display:flex;align-items:center;gap:10px;height:50px;padding:0 16px;background:var(--side);border-radius:14px 14px 0 0;border-bottom:1px solid var(--line)}
-header i{width:12px;height:12px;border-radius:50%;background:#ed6a5e}header i+i{background:#f4bf4f}header i+i+i{background:#61c554}
-header h1{font-size:15px;font-weight:600;margin:0 auto}header button{font-size:14px;color:var(--dim);min-height:44px}
-nav{background:var(--side);padding:10px;overflow:auto;border-radius:0 0 0 14px;border-inline-end:1px solid var(--line)}
-nav h2,aside h2{font-size:13px;font-weight:600;color:var(--dim);margin:14px 8px 4px}nav h2:first-child{margin-top:4px}
-nav button{display:flex;align-items:center;gap:9px;width:100%;min-height:44px;padding:5px 9px;border-radius:9px;font-size:15px;line-height:1.25}
-nav button[aria-current=true]{background:light-dark(#dfd9d6,#3b3f49)}nav button span{flex:1}nav small{display:block;font-size:13px;color:var(--dim)}
-nav b{width:9px;height:9px;border-radius:50%;background:var(--here);flex:none}
-main{background:var(--win);display:grid;grid-template-rows:minmax(0,1fr) auto}
-#log{overflow:auto;padding:22px clamp(16px,3vw,34px) 12px;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}
-#log>*{flex:none;max-width:560px}
-.me{align-self:flex-end;background:var(--me);color:#fff;padding:9px 14px;border-radius:18px 18px 5px 18px;max-width:82%!important}
-.it{align-self:flex-start;overflow-wrap:anywhere}
-.who{font-size:13px;color:var(--dim);margin-bottom:-8px}
-.used{font-size:14px;color:var(--dim);display:flex;gap:7px;align-items:flex-start}
-.ic{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;flex:none;color:#fff}.ic svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.all{background:var(--all)}.project,.chat{background:var(--here)}.topic{background:var(--topic)}
-.ask{width:100%;background:var(--soft);border-radius:16px;padding:14px 14px 8px;box-shadow:0 1px 2px #0002}
-.ask p{margin:0 0 10px;font-weight:600}.ask p span{display:block;font-weight:400;font-size:14px;color:var(--dim)}
-.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.opts button{background:var(--win);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:15px;line-height:1.3;font-weight:600;display:grid;gap:7px;align-content:start}
-.opts button:hover{border-color:var(--go)}.opts .guess{border:2px solid var(--go);padding:9px}.opts small{font-weight:400;font-size:13px;color:var(--dim)}
-.quiet{font-size:14px;color:var(--dim);min-height:40px;padding:0 4px}.quiet:hover{color:var(--ink)}
-.edit{width:100%;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
-.edit header{all:unset;display:flex;justify-content:space-between;gap:10px;padding:8px 12px;background:var(--soft);font-weight:600}
-.edit pre{margin:0;padding:10px 12px;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-x:auto}
-.edit .state{color:var(--ok)}.edit.stop{border-color:var(--stop)}.edit.stop .state{color:var(--stop)}.edit.stop pre{text-decoration:line-through;color:var(--dim)}
-.why{padding:10px 12px;background:var(--stopbg);line-height:1.45}.why b{display:block;font-size:15px}
-.next{align-self:flex-start;background:var(--go);color:var(--on);border-radius:22px;padding:9px 18px;min-height:44px;font-weight:600;font-size:15px;margin-top:4px}
-.empty{margin:auto;text-align:center;color:var(--dim);max-width:360px!important}.empty strong{display:block;color:var(--ink);font-size:22px;line-height:1.2;margin-bottom:6px}
-form{display:flex;gap:8px;padding:10px clamp(12px,3vw,30px) 6px}
-textarea{flex:1;font:inherit;color:inherit;background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:9px 15px;resize:none;height:44px;field-sizing:content;max-height:110px}
-form button{width:44px;height:44px;border-radius:50%;background:var(--go);color:var(--on);display:grid;place-items:center;flex:none}form button:disabled{opacity:.4}
-form svg{width:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-#note{font-size:13px;color:var(--dim);margin:0;padding:0 clamp(16px,3vw,34px) 10px}
-aside{background:var(--win);border-inline-start:1px solid var(--line);border-radius:0 0 14px 0;padding:8px 12px 16px;overflow:auto}
-aside h2{margin:12px 4px 6px;color:var(--ink);font-size:15px}aside section>p{margin:0 4px;font-size:14px;color:var(--dim)}
-.m{display:grid;grid-template-columns:20px minmax(0,1fr);gap:3px 9px;padding:10px;border-radius:12px;background:var(--soft);margin-bottom:8px;font-size:15px;line-height:1.35}
-.m>div small{display:block;font-size:13px;color:var(--dim);margin-top:2px}
-.m.out{background:none;border:1px dashed var(--line)}.m.out .ic{opacity:.55}.m.out>div{color:var(--dim)}
-.m select{grid-column:2;font:inherit;font-size:14px;color:inherit;background:var(--win);border:1px solid var(--line);border-radius:8px;min-height:36px;width:100%;padding:0 6px}
-.m .quiet{grid-column:2;justify-self:start;min-height:32px;padding:0}
-.dots{color:var(--dim)}
-@keyframes in{from{opacity:0;transform:translateY(6px)}}.new{animation:in .28s ease-out}
-@media(max-width:980px){#app{grid-template-columns:200px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;padding:12px}aside{grid-column:1/-1;max-height:30vh;border-radius:0 0 14px 14px;border-top:1px solid var(--line);border-inline:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0 14px;align-items:start}nav{border-radius:0}}
-@media(max-width:640px){#app{padding:0;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto}header{border-radius:0}header i{display:none}header h1{margin:0;margin-inline-end:auto}
-nav{display:flex;gap:6px;padding:8px 12px;border:0;border-bottom:1px solid var(--line);scrollbar-width:none}nav h2{display:none}nav button{width:auto;flex:none;background:var(--win)}
-aside{border-radius:0;max-height:34vh;padding:4px 12px 10px}aside.shut{overflow:hidden}aside.shut>:not(:first-child){display:none}
-.opts{grid-template-columns:minmax(0,1fr)}.opts button{grid-template-columns:20px minmax(0,1fr);gap:0 10px;padding:9px 12px}.opts .guess{padding:8px 11px}.opts small{grid-column:2}}
-#toggle{display:none;width:100%;min-height:44px;font-size:15px;font-weight:600}@media(max-width:640px){#toggle{display:flex;justify-content:space-between;align-items:center}}
-@media(prefers-reduced-motion:reduce){.new{animation:none}}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:start;padding:0;-webkit-tap-highlight-color:transparent}
+button{transition:transform .16s var(--ease),background-color .2s,box-shadow .2s,opacity .2s}button:active{transform:scale(.97)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#app{height:100%;padding:clamp(14px,5vh,52px) 24px}
+#win{height:100%;max-width:1120px;margin:auto;display:grid;grid-template-columns:256px minmax(0,1fr);grid-template-rows:minmax(0,1fr);border-radius:20px;overflow:hidden;box-shadow:0 0 0 1px #35101a26,0 30px 70px -18px #3b142880,0 8px 22px -8px #3b142855}
+nav{background:var(--side);-webkit-backdrop-filter:blur(28px) saturate(1.3);backdrop-filter:blur(28px) saturate(1.3);padding:18px 12px 12px;overflow:auto;display:flex;flex-direction:column}
+.lights{display:flex;gap:8px;padding:0 8px 16px}.lights i{width:12px;height:12px;border-radius:50%;background:#ed6a5e}.lights i+i{background:#f4bf4f}.lights i+i+i{background:#61c554}
+nav section{border-radius:14px;margin-bottom:10px}
+nav h2{font:600 13px/1.3 var(--round);color:var(--dim);margin:8px 10px 4px}
+.row{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:0 12px;border-radius:12px;font-size:16px;position:relative;isolation:isolate;transition:color .25s,opacity .3s,transform .16s var(--ease)}
+.row::before,.row::after{content:"";position:absolute;inset:2px 0;border-radius:11px;z-index:-1}
+.row[aria-current=true]::before{background:light-dark(#ffffffc9,#ffffff1f);box-shadow:0 1px 3px #35101a1f}
+.row:hover::before{background:light-dark(#ffffff80,#ffffff14)}
+.row::after{background:var(--p,transparent);clip-path:inset(0 100% 0 0 round 11px);transition:clip-path .5s var(--ease);transition-delay:calc(var(--d,0)*70ms)}
+nav.wet .row{opacity:.42}nav.wet .row.lit{opacity:1;color:#fff}nav.wet .row.lit::after{clip-path:inset(0 0 0 0 round 11px)}nav.wet .lit .drop{background:#fff}
+.row span{flex:1}.drop{width:10px;height:10px;border-radius:50%;background:var(--pt);flex:none;margin-inline-start:-3px}
+.go{font:700 13px/1 var(--round);background:var(--btn);color:var(--onbtn);padding:6px 9px;border-radius:20px;flex:none}
+nav footer{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding:0 12px}nav footer b{font:700 16px/1 var(--round)}nav footer button,.quiet{font-size:15px;color:var(--dim);min-height:44px}.quiet:hover,nav footer button:hover{color:var(--ink)}
+main{background:var(--win);display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.head{padding:20px clamp(18px,4vw,44px) 14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;position:relative;z-index:2;border-bottom:1px solid var(--line)}
+.head h1{font:700 24px/1.15 var(--round);margin:0;margin-inline-end:auto;letter-spacing:-.01em}.head h1 small{font:400 16px/1.2 -apple-system,Nunito,sans-serif;color:var(--dim);margin-inline-start:9px;letter-spacing:0}
+.tray{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:flex;align-items:center;gap:7px;min-height:34px;padding:4px 13px 4px 11px;border-radius:20px;font:600 15px/1.2 var(--round);background:var(--p);color:#fff;position:relative;max-width:100%}
+.pill::after{content:"";position:absolute;inset:-5px 0}.pill i{width:9px;height:9px;border-radius:50%;background:#fff;flex:none}
+.pill.off{background:none;color:var(--dim);box-shadow:inset 0 0 0 1.5px var(--line);font-weight:500}.pill.off i{background:none;box-shadow:inset 0 0 0 2px var(--pt)}
+.pop{position:absolute;top:calc(100% - 4px);right:clamp(12px,3vw,34px);width:min(480px,calc(100% - 24px));background:var(--card);border-radius:20px;padding:18px;box-shadow:0 0 0 1px var(--line),0 20px 50px -12px #3b142870;animation:up .22s var(--ease)}
+.pop h2{font:700 20px/1.2 var(--round);margin:0 0 2px}.pop>p{margin:0 0 14px;color:var(--dim);font-size:15px}.pop .quiet{margin-top:4px}
+#log{overflow:auto;padding:26px clamp(18px,4vw,44px) 16px;overscroll-behavior:contain;scrollbar-width:thin}
+.col{max-width:640px;margin:auto;display:flex;flex-direction:column;gap:14px;min-height:100%}.col>*{flex:none}
+.me{align-self:flex-end;background:var(--wash);padding:11px 17px;border-radius:21px 21px 6px 21px;max-width:84%}
+.it{overflow-wrap:anywhere;max-width:58ch}
+.used{font-size:15px;line-height:1.4;color:var(--dim);display:flex;gap:9px;align-items:baseline}.used .drop{margin:0;translate:0 .5px}.used b{color:var(--pt);font-weight:600}
+.ask{background:var(--card);border-radius:26px;padding:22px 20px 8px;box-shadow:0 0 0 1px var(--line),0 18px 40px -22px #3b142866;margin-block:4px}
+.ask h2{font:700 clamp(25px,3.4vw,31px)/1.1 var(--round);letter-spacing:-.015em;margin:0;color:var(--pt);text-wrap:balance}.ask>p{margin:5px 0 18px;color:var(--ink)}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.opt{border-radius:20px;display:grid;align-content:start;padding:0 0 10px;position:relative}
+.opt strong{font:700 17px/1.2 var(--round);padding:12px 6px 0;text-wrap:balance}.opt small{font-size:14px;line-height:1.35;color:var(--dim);padding:3px 6px 0}
+.map{display:grid;gap:9px;padding:15px 16px;border-radius:18px;background:var(--wash);transition:box-shadow .2s,transform .3s var(--ease),background-color .3s}
+.opt:hover .map,.opt:focus-visible .map{transform:translateY(-3px);box-shadow:0 12px 22px -14px var(--p)}
+.opt[aria-pressed=true] .map{box-shadow:0 0 0 3px var(--pt)}
+.g{display:grid;gap:5px;position:relative;padding:4px;margin:-1px -4px;border-radius:9px}
+.b{height:11px;border-radius:6px;background:var(--bar);position:relative;overflow:hidden}.b:nth-child(2n){width:80%}.b:nth-child(3n){width:90%}
+.b::after{content:"";position:absolute;inset:0;border-radius:6px;background:var(--pt);transform:scaleX(0);transform-origin:left}
+.b.lit::after{transform:none;animation:fill .55s var(--ease) calc(.15s + var(--d)*90ms) backwards}
+.b.may::after{transform:scaleX(.13);opacity:.75}.b.here{overflow:visible}.b.here::before{content:"";position:absolute;inset:-5px;border-radius:12px;border:2.5px solid var(--ink)}
+.wide,.g.wide{background:color-mix(in oklab,var(--p) 17%,transparent)}
+.opt small b{color:var(--pt);font-weight:600}
+.set .map{padding:9px 11px;gap:5px;border-radius:14px}.set .b{height:7px}.set .g{gap:4px;padding:3px}.set .opt strong{font-size:15px;padding:9px 3px 0}.set .opt{padding-bottom:4px}
+.set .b.lit::after{animation-duration:.35s}
+.edit{border-radius:18px;overflow:hidden;background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.edit header{display:flex;justify-content:space-between;gap:10px;padding:11px 16px 0;font:600 15px/1.4 var(--round)}.state{color:var(--dim);font-weight:500}
+.edit pre{margin:0;padding:8px 16px 14px;font:14px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-x:auto}.edit pre span{display:block;width:max-content}.edit pre .del{color:var(--dim)}
+.stop pre span{color:var(--dim);background:linear-gradient(var(--pt),var(--pt)) 0 52%/100% 2px no-repeat}
+.stop.new pre span{animation:strike .4s var(--ease) .25s backwards}
+.band{background:var(--p);color:#fff;padding:13px 16px 14px;font-size:15px;line-height:1.4}.band b{display:block;font:700 19px/1.25 var(--round)}
+.stop.new .band{animation:rise .4s var(--ease) .15s backwards}
+.next{align-self:flex-start;background:var(--btn);color:var(--onbtn);border-radius:24px;padding:10px 20px;min-height:46px;font:700 16px/1.3 var(--round);margin-top:6px}
+.next:hover{box-shadow:0 8px 18px -8px #35101a99}
+.dots{display:flex;gap:6px;height:26px;align-items:center}.dots i{width:8px;height:8px;border-radius:50%;background:var(--dim);animation:breathe 1.1s infinite ease-in-out}.dots i+i{animation-delay:.15s}.dots i+i+i{animation-delay:.3s}
+.empty{margin:auto;text-align:center;display:grid;justify-items:center;padding-block:10px}
+.empty h2{font:700 clamp(29px,4.4vw,40px)/1.08 var(--round);letter-spacing:-.022em;margin:0 0 12px;max-width:15em;text-wrap:balance}.empty p{margin:0;color:var(--dim);max-width:34em;text-wrap:balance}
+.empty .hero:not(#hero){width:180px}.hero{width:min(230px,58vw);margin-bottom:24px}.hero .map{padding:20px 22px;border-radius:26px;gap:12px;background:var(--card);box-shadow:0 0 0 1px var(--line),0 24px 44px -26px #3b142880}.hero .map.wide{background:color-mix(in oklab,var(--p) 17%,var(--card))}.hero .b{height:16px;border-radius:9px}.hero>b{display:block;font:700 18px/1.3 var(--round);color:var(--pt);margin-top:14px}.hero .g{gap:7px;border-radius:13px;padding:6px}.hero .b::after{border-radius:9px}
+.end{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:8px}.end>div{display:grid;grid-template-columns:78px minmax(0,1fr);gap:14px;align-items:center}.end .map{padding:9px 10px;gap:4px;border-radius:14px}.end .b{height:6px}.end .g{gap:3px;padding:2px}.end b{display:block;font:700 16px/1.25 var(--round);color:var(--pt)}.end small{font-size:14px;color:var(--dim)}
+form{padding:8px clamp(14px,4vw,44px) 0}.bar{max-width:640px;margin:auto;display:flex;align-items:flex-end;gap:6px;background:var(--card);border-radius:27px;padding:5px;box-shadow:0 0 0 1px var(--line),0 10px 26px -18px #3b142880}
+.bar:focus-within{box-shadow:0 0 0 2px var(--ink)}
+textarea{flex:1;font:inherit;color:inherit;background:none;border:0;outline:0;padding:9px 4px 9px 15px;resize:none;min-height:44px;max-height:120px;line-height:26px}textarea::placeholder{color:var(--dim);opacity:1}
+#send{width:44px;height:44px;border-radius:50%;background:var(--btn);color:var(--onbtn);display:grid;place-items:center;flex:none}#send:disabled{opacity:.28;cursor:default}
+#send svg{width:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#note{font-size:14px;line-height:1.4;color:var(--dim);margin:auto;max-width:640px;padding:8px 18px 14px;text-align:center}
+.new{animation:up .34s var(--ease) backwards}
+@keyframes up{from{opacity:0;transform:translateY(9px)}}@keyframes fill{from{transform:scaleX(0)}}@keyframes strike{from{background-size:0 2px}}@keyframes rise{from{transform:translateY(100%)}}@keyframes breathe{50%{opacity:.25;transform:scale(.7)}}
+.mob{display:none}
+@media(max-width:900px){#win{grid-template-columns:212px minmax(0,1fr)}#app{padding:12px}}
+@media(max-width:680px){body{font-size:16px}#app{padding:0}#win{border-radius:0;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);box-shadow:none}
+nav{display:block;padding:2px 0 10px;overflow:hidden;display:flex}.lights{display:none}nav footer{padding:0 16px;order:-1;margin:0}
+#rows{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;padding:0 16px}nav section{margin:0;flex:none;display:flex;flex-wrap:nowrap;align-items:center}nav section h2{margin:0 2px 0 0;white-space:nowrap}nav section:first-child h2{display:none}.row{width:auto;white-space:nowrap;padding:0 11px;font-size:15px}
+main{border-radius:22px 22px 0 0;overflow:hidden}.head{padding:16px 18px 12px}.head h1{font-size:22px;width:100%}.pill{font-size:14px}
+#log{padding:18px 18px 10px}.ask{padding:20px 16px 6px;margin-inline:-4px}.opts{grid-template-columns:minmax(0,1fr);gap:8px}
+.opt{grid-template-columns:92px minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:14px;padding:0}.opt .map{grid-row:1/-1;padding:9px 11px;gap:4px;border-radius:15px}.opt .g{gap:3px;padding:3px}.opt .b{height:7px}.opt strong{grid-row:2;padding:0}.opt small{grid-row:3;padding:1px 0 0}
+.opt strong,.opt small{grid-column:2}.set .opt strong{grid-column:1}
+.set{grid-template-columns:repeat(3,minmax(0,1fr))}.set .opt{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:none}.set .opt .map,.set .opt strong{grid-row:auto}.set .opt strong{font-size:14px;padding:7px 2px 0}
+.pop{right:12px}#note{padding:7px 18px 12px;font-size:13px}form{padding-inline:12px}}
+@media(max-height:760px){.hero{width:170px;margin-bottom:18px}.hero .b{height:11px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<svg id="wall" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="s" x2="0" y2="1"><stop style="stop-color:var(--sky1)"/><stop offset=".8" style="stop-color:var(--sky2)"/></linearGradient></defs><path fill="url(#s)" d="M0 0h1200v800H0z"/><path fill="var(--h1)" d="M0 560q160-120 330-60t300-60 260 60 310-90v390H0z"/><path fill="var(--h2)" d="M0 650q220-110 420-30t380-50 400 20v210H0z"/><path fill="var(--h3)" d="M0 730q300-90 560-20t640-60v150H0z"/></svg>
-<div id="app">
-<header><i></i><i></i><i></i><h1>Only Here</h1><button id="reset">Start over</button></header>
-<nav id="nav" aria-label="Chats"></nav>
-<main><div id="log" aria-live="polite"></div><div><form id="f"><textarea id="say" rows="1" aria-label="Message"></textarea><button id="send" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></form><p id="note"></p></div></main>
-<aside id="mem" class="shut"></aside>
-</div>
+<svg id="wall" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="s" x2="0" y2="1"><stop style="stop-color:var(--sky1)"/><stop offset=".72" style="stop-color:var(--sky2)"/></linearGradient><radialGradient id="u"><stop style="stop-color:var(--sun)"/><stop offset=".22" style="stop-color:var(--sun)" stop-opacity=".75"/><stop offset="1" style="stop-color:var(--sun)" stop-opacity="0"/></radialGradient><linearGradient id="a" x2="0" y2="1"><stop style="stop-color:var(--h1)"/><stop offset="1" style="stop-color:var(--h2)"/></linearGradient><linearGradient id="b" x2="0" y2="1"><stop style="stop-color:var(--h2)"/><stop offset="1" style="stop-color:var(--h3)"/></linearGradient></defs><path fill="url(#s)" d="M0 0h1200v800H0z"/><circle cx="150" cy="470" r="330" fill="url(#u)"/><path fill="url(#a)" opacity=".75" d="M0 540c120-70 230-66 350-8s240 40 380-34 300-70 470 30v272H0z"/><path fill="url(#b)" d="M0 640c170-84 320-60 470-10s300 24 430-36 220-40 300-6v212H0z"/><path fill="var(--h3)" d="M0 742c220-78 400-34 600-22s420-52 600-34v114H0z"/></svg>
+<div id="app"><div id="win" data-v2>
+<nav id="nav" aria-label="Chats"><div class="lights" aria-hidden="true"><i></i><i></i><i></i></div><div id="rows"></div><footer><b>Only Here</b><button id="reset">Start over</button></footer></nav>
+<main><div class="head" id="head"></div><div id="log" aria-live="polite"></div><div><form id="f"><div class="bar"><textarea id="say" rows="1" aria-label="Message"></textarea><button id="send" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div></form><p id="note"></p></div></main>
+</div></div>
 <script>
 {
 const $=(i)=>document.getElementById(i),esc=(s)=>String(s??'').replace(/[&<>"']/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const G={all:'<circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2c4 4 4 8 0 12M8 2c-4 4-4 8 0 12"/>',project:'<path d="M2 12.500V4h4l1.500 2H14v6.500z"/>',chat:'<path d="M2 3h12v8H7l-3 3v-3H2z"/>',topic:'<path d="M2 2h6l6 6-6 6-6-6z"/><path d="M5.200 5.200v.1"/>'};
-const icon=(s)=>`<span class="ic ${s}"><svg viewBox="0 0 16 16">${G[s]}</svg></span>`;
 const CHATS=[
- {id:'car',name:'Choosing a car',agent:'Claude',group:'Chats',topic:'cars'},
- {id:'trip',name:'Weekend trip',agent:'Claude',group:'Chats',topic:'cars'},
- {id:'room',name:'Living room',agent:'Claude',group:'Chats',topic:'home'},
- {id:'shopA',name:'Claude Code',agent:'Claude Code',project:'Shop',group:'Shop project',topic:'styling'},
- {id:'shopB',name:'Codex',agent:'Codex',project:'Shop',group:'Shop project',topic:'styling'},
- {id:'blog',name:'Codex',agent:'Codex',project:'Blog',group:'Blog project',topic:'styling'}];
+ {id:'car',name:'Choosing a car',agent:'Claude',group:'Chats',topics:['cars']},
+ {id:'trip',name:'Weekend trip',agent:'Claude',group:'Chats',topics:['cars','travel']},
+ {id:'room',name:'Living room',agent:'Claude',group:'Chats',topics:['home']},
+ {id:'shopA',name:'Claude Code',agent:'Claude Code',project:'Shop',group:'Shop project',topics:['styling']},
+ {id:'shopB',name:'Codex',agent:'Codex',project:'Shop',group:'Shop project',topics:['styling']},
+ {id:'blog',name:'Codex',agent:'Codex',project:'Blog',group:'Blog project',topics:['styling']}];
 const chat=(id)=>CHATS.find((c)=>c.id===id),label=(c)=>c.project?`${c.agent}, ${c.project}`:c.name;
-const text=(t)=>({k:'text',t}),used=(r)=>({k:'used',r:r.id,t:r.text,where:r.from});
-const edit=(file,code,stop)=>({k:'edit',file,code,stop:stop&&{t:stop.text,from:stop.from}});
+const text=(t)=>({k:'text',t}),used=(r)=>({k:'used',r:r.id,t:r.text,where:r.from,p:r.p});
+const edit=(file,code,stop)=>({k:'edit',file,code,stop:stop&&{t:stop.text,from:stop.from,p:stop.p}});
 // Every answer is worked out from the rules that reach this chat, so a different choice gives a different ending.
 const PLAY={
  car:[{say:'I love red cars. What should I look at under $30,000?',run:()=>[text('Three to test drive: the Mazda3, the Honda Civic and the Toyota Corolla. All three come in a good red.'),{k:'ask',pref:'Likes red cars',key:'red',topic:'cars',guess:'topic'}]}],
  trip:[{say:'Find me a rental car for Friday.',run:(r)=>r.red?[used(r.red),text('There is a red Mazda3 for Friday at $48 a day. A white Corolla is $41 if price matters more.')]:[text('There is a white Corolla for Friday at $41 a day, and a red Mazda3 at $48. Do you have a colour in mind?')]}],
- room:[{say:'Which colour should the new sofa be?',run:(r)=>r.red?[used(r.red),text('You like red cars, so how about a red sofa?'),{k:'hint',t:'That came from a talk about cars. Move it to “cars” in the memory list, then ask again.'}]:[text('A warm grey or a soft olive is easy to live with. Is the room bright, and what colour are the walls?')]}],
+ room:[{say:'Which colour should the new sofa be?',run:(r)=>r.red?[used(r.red),text('You like red cars, so how about a red sofa?'),{k:'hint',t:'That came from a talk about cars. Open the red drop above, keep it to cars, then ask again.'}]:[text('A warm grey or a soft olive is easy to live with. Is the room bright, and what colour are the walls?')]}],
  shopA:[{say:'We use Tailwind here. Never edit main.css.',run:()=>[text('Understood. I will style with Tailwind classes and leave main.css alone.'),{k:'ask',pref:'Never edit main.css, use Tailwind',key:'css',topic:'styling',guess:'project'}]}],
- shopB:[{say:'Make the buy button green.',run:(r)=>r.css?[used(r.css),edit('BuyButton.jsx','- className="bg-gray-800"\n+ className="bg-green-600"'),text('The button is green, using a Tailwind class. main.css is untouched.')]:[edit('main.css','+ .buy { background: green }'),text('The button is green. I added a rule to main.css.'),{k:'hint',t:'Codex was never told about main.css. Change where that rule applies, then ask again.'}]},
+ shopB:[{say:'Make the buy button green.',run:(r)=>r.css?[used(r.css),edit('BuyButton.jsx','- className="bg-gray-800"\n+ className="bg-green-600"'),text('The button is green, using a Tailwind class. main.css is untouched.')]:[edit('main.css','+ .buy { background: green }'),text('The button is green. I added a rule to main.css.'),{k:'hint',t:'You kept that rule from being saved, so Codex never knew.'}]},
   {say:'The header is too tall. Quick fix, please.',run:(r)=>r.css?[edit('main.css','+ header { height: 56px !important }',r.css),text('I tried the shortcut and it was stopped, so I did it the way you asked.'),edit('Header.jsx','- className="h-24"\n+ className="h-14"')]:[edit('main.css','+ header { height: 56px !important }'),text('The header is shorter. I forced it in main.css.')]}],
- blog:[{say:'Make the links blue.',run:(r)=>r.css?[edit('main.css','+ a { color: blue }',r.css),text('I could not edit main.css, and this blog has no Tailwind. What should I do?'),{k:'hint',t:'The blog is only main.css, so the shop’s rule gets in the way. Change where it applies, then ask again.'}]:[edit('main.css','+ a { color: blue }'),text('Links are blue. This project keeps its styles in main.css, so I changed it there.')]}]};
+ blog:[{say:'Make the links blue.',run:(r)=>r.css?[edit('main.css','+ a { color: blue }',r.css),text('I could not edit main.css, and this blog has no Tailwind. What should I do?'),{k:'hint',t:'The blog is only main.css, so the shop’s rule gets in the way. Open its drop above, keep it to the shop, then ask again.'}]:[edit('main.css','+ a { color: blue }'),text('Links are blue. This project keeps its styles in main.css, so I changed it there.')]}]};
 const STORY=[['car',0],['trip',0],['room',0],['shopA',0],['shopB',0],['shopB',1],['blog',0]];
 const LEAD={trip:'Now talk about cars somewhere else',room:'Now ask about something that isn’t a car',shopA:'Now give a coding agent a rule',shopB:'Now open another agent, same project',blog:'Now open a different project'};
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const KEY='only-here-1',fresh=()=>({on:'car',rules:[],logs:{},done:[],n:0});
-let S=fresh(),busy=false,ai=null,seen=0,open=false;
+let S=fresh(),busy=false,ai=null,seen=0,pop='',beat=0;
+// The first screen shows the three reaches one after another.
+function hero(){clearTimeout(hero.t);const h=$('hero');if(!h)return;const r={chat:'car',topic:'cars',scope:['chat','topic','all'][beat%3],p:0};h.innerHTML=map(r)+`<b>${esc(title(r))}</b>`;if(!still)hero.t=setTimeout(()=>{beat++;hero()},2100)}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}window.claude?.hot?.snapshot?.(()=>S)};
 const log=(id=S.on)=>S.logs[id]??=[];
-const applies=(r,c)=>r.scope==='all'||r.scope==='project'&&r.project===c.project||r.scope==='chat'&&r.chat===c.id||r.scope==='topic'&&r.topic===c.topic;
+const applies=(r,c)=>r.scope==='all'||r.scope==='project'&&r.project===c.project||r.scope==='chat'&&r.chat===c.id||r.scope==='topic'&&(c.topics.includes(r.topic)||(S.extra?.[c.id]??[]).includes(r.topic));
 const byKey=(c)=>Object.fromEntries(S.rules.filter((r)=>r.key&&applies(r,c)).map((r)=>[r.key,r]));
 const place=(r)=>({all:'Everywhere',project:`Only in ${r.project}`,chat:`Only in “${chat(r.chat).name}”`,topic:`When it’s about ${r.topic}`}[r.scope]);
 const todo=()=>STORY.find(([c,i])=>!S.done.includes(c+i));
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches,wait=(ms)=>new Promise((ok)=>setTimeout(ok,still?0:ms));
+const wait=(ms)=>new Promise((ok)=>setTimeout(ok,still?0:ms));
 
-function opts(c,topic,guess){
- const here=c.project?['project',`Only in ${c.project}`,'Every agent in this project']:['chat','Only this chat','Nothing leaves this chat'];
- return [['topic',`When it’s about ${topic}`,'In any chat'],here,['all','Everywhere','Every chat and project']].map(([s,a,b])=>`<button data-scope="${s}" class="${s===guess?'guess':''}">${icon(s)}<span>${esc(a)}</span><small>${esc(b)}</small></button>`).join('');
-}
+// The picture behind every choice: the sidebar in small, coloured as far as the choice reaches.
+const GROUPS=[...new Set(CHATS.map((c)=>c.group))].map((g)=>CHATS.filter((c)=>c.group===g));
+const steps=(from)=>{const at=CHATS.findIndex((c)=>c.id===from);return (c)=>Math.abs(CHATS.indexOf(c)-at)};
+function map(r,here){const far=steps(r.chat),open=r.scope==='topic'&&!CHATS.some((c)=>c.topics.includes(r.topic));return `<span class="map${r.scope==='all'?' wide':''}" aria-hidden="true">${GROUPS.map((g)=>`<span class="g${r.scope==='project'&&g[0].project===r.project?' wide':''}">${g.map((c)=>`<span class="b${applies(r,c)?' lit':open?' may':''}${here===c.id?' here':''}" style="--d:${far(c)}"></span>`).join('')}</span>`).join('')}</span>`}
+const kinds=(r)=>[r.project?'project':'chat','topic','all'];
+const names=(r)=>{const l=CHATS.filter((c)=>applies(r,c));if(l.length===CHATS.length)return 'Every chat and project';if(r.scope==='project')return `Every agent in ${r.project}`;if(r.scope==='chat')return 'Stays right here';
+ const a=[...new Set(l.map((c)=>c.project??c.name))];return a.length>1?a.slice(0,-1).join(', ')+' and '+a.at(-1):a[0]+', and any chat about it'};
+const title=(r)=>({all:'Everywhere',project:`Only in ${r.project}`,chat:'Only this chat',topic:`When it’s about ${r.topic}`}[r.scope]);
+const opts=(r,small)=>`<div class="opts${small?' set':''}">${kinds(r).map((scope)=>{const x={...r,scope};return `<button class="opt" data-scope="${scope}"${small?` aria-pressed="${scope===r.scope}"`:''}>${map(x)}<strong>${esc(title(x))}</strong>${small?'':`<small>${scope===r.scope?'<b>Suggested.</b> ':''}${esc(names(x))}</small>`}</button>`}).join('')}</div>`;
+const asked=(m,c)=>({text:m.pref,topic:m.topic,project:c.project,chat:c.id,scope:m.guess,p:m.p??0});
+const find=(id)=>S.rules.find((x)=>x.id===id),drop=(p)=>`<i class="drop p${p??0}"></i>`;
 function item(m,i,c){
  const cls=i>=seen?' new':'';
  if(m.k==='me')return `<div class="me${cls}">${esc(m.t)}</div>`;
  if(m.k==='text')return `<div class="it${cls}">${esc(m.t)}</div>`;
- if(m.k==='dots')return '<div class="it dots">Thinking…</div>';
+ if(m.k==='dots')return '<div class="dots" role="status" aria-label="Thinking"><i></i><i></i><i></i></div>';
  if(m.k==='hint')return `<div class="used${cls}">${esc(m.t)}</div>`;
- if(m.k==='used'){const r=S.rules.find((x)=>x.id===m.r);return `<div class="used${cls}">${icon(r?.scope??'all')}<span>Remembered: ${esc(m.t)}. You said it in ${esc(m.where)}.</span></div>`}
- if(m.k==='kept'){const r=S.rules.find((x)=>x.id===m.r);return `<div class="used${cls}">${r?icon(r.scope):''}<span>${r?`Saved: ${esc(r.text)}. ${esc(place(r))}.`:'Not saved.'}</span></div>`}
- if(m.k==='edit')return `<div class="edit${m.stop?' stop':''}${cls}"><header><span>${esc(m.file)}</span><span class="state">${m.stop?'Stopped before saving':'Saved'}</span></header><pre>${esc(m.code)}</pre>${m.stop?`<div class="why"><b>${esc(m.stop.t)}</b>Your rule, from ${esc(m.stop.from)}.</div>`:''}</div>`;
- if(m.k==='ask')return `<div class="ask${cls}" data-i="${i}"><p>${esc(m.pref)}<span>Where should I remember this?</span></p><div class="opts">${opts(c,m.topic,m.guess)}</div><button class="quiet" data-scope="no">Don’t save</button></div>`;
+ if(m.k==='used')return `<div class="used p${m.p??0}${cls}">${drop(m.p)}<span>Remembered <b>${esc(m.t)}</b> from ${esc(m.where)}</span></div>`;
+ if(m.k==='kept'){const r=find(m.r);return r?`<div class="used p${r.p??0}${cls}">${drop(r.p)}<span>Remembered <b>${esc(r.text)}</b> ${esc({all:'everywhere',project:'only in '+r.project,chat:'only in this chat',topic:'when it’s about '+r.topic}[r.scope])}</span></div>`:`<div class="used${cls}">Not saved</div>`}
+ if(m.k==='edit')return `<div class="edit${m.stop?` stop p${m.stop.p??0}`:''}${cls}"><header><span>${esc(m.file)}</span><span class="state">${m.stop?'Not saved':'Saved'}</span></header><pre>${m.code.split('\n').map((l)=>`<span class="${l[0]==='-'?'del':''}">${esc(l)}</span>`).join('')}</pre>${m.stop?`<div class="band"><b>${esc(m.stop.t)}</b>Stopped before saving. Your rule, from ${esc(m.stop.from)}.</div>`:''}</div>`;
+ if(m.k==='ask'){const r=asked(m,c);return `<section class="ask p${r.p}${cls}" data-i="${i}"><h2>${esc(m.pref)}</h2><p>Where should I remember this?</p>${opts(r)}<button class="quiet" data-scope="no">Don’t save</button></section>`}
  return '';
 }
+// Colours the real sidebar as far as a choice reaches. Called while pointing at a choice and once when it is made.
+let dry;
+function wet(r){clearTimeout(dry);const n=$('nav');n.className=r?`wet p${r.p}`:'';const far=r&&steps(r.chat);n.querySelectorAll('.row').forEach((b)=>{const c=chat(b.dataset.chat);b.classList.toggle('lit',!!r&&applies(r,c));if(r)b.style.setProperty('--d',far(c))})}
 function render(){
  const c=chat(S.on),L=log(),next=todo(),ask=L.some((m)=>m.k==='ask');
- let g='';
- $('nav').innerHTML=CHATS.map((x)=>`${x.group!==g?`<h2>${g=x.group}</h2>`:''}<button data-chat="${x.id}" aria-current="${x.id===S.on}"><span>${esc(x.name)}${x.project?`<small>${x.project}</small>`:''}</span>${next?.[0]===x.id&&x.id!==S.on?'<b title="Next"></b>':''}</button>`).join('');
+ $('rows').innerHTML=GROUPS.map((g)=>`<section><h2>${esc(g[0].project??'Chats')}</h2>${g.map((x)=>`<button class="row" data-chat="${x.id}" aria-current="${x.id===S.on}"><span>${esc(x.name)}</span>${S.rules.filter((r)=>applies(r,x)).slice(0,4).map((r)=>drop(r.p)).join('')}${next?.[0]===x.id&&x.id!==S.on&&!ask&&!busy?'<em class="go" style="font-style:normal">Next</em>':''}</button>`).join('')}</section>`).join('');
  const mine=next?.[0]===S.on,old=!busy&&!ask&&L.some((m)=>m.play!=null&&m.sig!==sig(c));
  let end='';
  if(!busy&&!ask&&L.length){
   if(old)end='<button class="next" id="again">Memory changed. Ask again</button>';
   else if(next&&!mine)end=`<button class="next" data-chat="${next[0]}">${LEAD[next[0]]??'Back to the next chat'}</button>`;
-  else if(!next&&S.on==='blog'&&!L.some((m)=>m.k==='hint'))end='<div class="used">That’s the whole idea. Change where a rule applies in the list and ask again, or type your own.</div>';
+  else if(!next&&S.on==='blog'&&!L.some((m)=>m.k==='hint'))end=`<div class="end">${S.rules.map((r)=>`<div class="p${r.p??0}">${map(r)}<div><b>${esc(r.text)}</b><small>${esc(place(r))}</small></div></div>`).join('')}</div><div class="used">Open a drop above to change how far it reaches, or type something of your own.</div>`;
  }
- $('log').innerHTML=(L.length?`<div class="who">${esc(label(c))}</div>`+L.map((m,i)=>item(m,i,c)).join('')+end:`<div class="empty"><strong>${S.done.length?esc(label(c)):'It asks where a preference belongs, then keeps it there'}</strong>${!S.done.length?'Send the message below to begin.':c.project?'A new session. It starts knowing only what belongs here.':'A new chat. It starts knowing only what belongs here.'}</div>`);
- seen=L.length;$('log').scrollTop=1e6;
- const inn=S.rules.filter((r)=>applies(r,c)),out=S.rules.filter((r)=>!applies(r,c));
- const row=(r,o)=>`<div class="m${o?' out':''}" data-r="${r.id}">${icon(r.scope)}<div>${esc(r.text)}<small>${o?esc(place(r)):`You said it in ${esc(r.from)}`}</small></div>${o?'':`<select id="s${r.id}" aria-label="Where ${esc(r.text)} applies">${[['topic',`When it’s about ${r.topic}`],r.project?['project',`Only in ${r.project}`]:['chat',`Only in “${chat(r.chat).name}”`],['all','Everywhere']].map(([v,t])=>`<option value="${v}"${v===r.scope?' selected':''}>${esc(t)}</option>`).join('')}</select><button class="quiet" data-forget="${r.id}">Forget</button>`}</div>`;
- $('mem').className=open?'':'shut';
- $('mem').innerHTML=`<button id="toggle" aria-expanded="${open}"><span>Used here: ${inn.length}. Kept out: ${out.length}</span><span>${open?'Hide':'Show'}</span></button><section><h2>Used in this chat</h2>${inn.map((r)=>row(r)).join('')||'<p>Nothing yet.</p>'}</section><section>${out.length?`<h2>Kept out of this chat</h2>${out.map((r)=>row(r,1)).join('')}`:''}</section>`;
+ const inn=S.rules.filter((r)=>applies(r,c)),out=S.rules.filter((r)=>!applies(r,c)),open=find(pop);
+ const first=!S.done.length,came=(l)=>l.map((r)=>r.text).join(' and ');
+ $('log').innerHTML=`<div class="col">${L.length?L.map((m,i)=>item(m,i,c)).join('')+end:`<div class="empty">${first?'<div class="hero p0" id="hero"></div>':[...out,...inn].slice(0,1).map((r)=>`<div class="hero p${r.p??0}">${map(r,c.id)}</div>`).join('')}<h2>${first?'It asks where a preference belongs, then keeps it there':c.project?'A new session':'A new chat'}</h2><p>${first?'Send the message below to begin.':[inn.length&&`${esc(came(inn))} came along.`,out.length&&`${esc(came(out))} stayed out.`].filter(Boolean).join('<br>')||'It knows nothing about you yet.'}</p></div>`}</div>`;
+ hero();
+ $('log').scrollTop=L.length?1e6:0;const card=$('log').querySelector('.ask');if(card&&card.offsetHeight>$('log').clientHeight-60)card.scrollIntoView({block:'start'});
+ seen=L.length;
+ $('head').innerHTML=`<h1>${esc(c.name)}${c.project?`<small>${esc(c.project)}</small>`:''}</h1><div class="tray">${[...inn.map((r)=>[r,1]),...out.map((r)=>[r,0])].map(([r,here])=>`<button class="pill p${r.p??0}${here?'':' off'}" data-pop="${r.id}" aria-expanded="${pop===r.id}" title="${here?'Used in this chat':'Stayed out of this chat'}"><i></i><span>${esc(r.text)}${here?'':' <span class="sr">stayed out</span>'}</span></button>`).join('')}</div>${open?`<div class="pop p${open.p??0}" id="pop"><h2>${esc(open.text)}</h2><p>You said it in ${esc(open.from)}</p>${opts({...open,p:open.p??0},1)}<button class="quiet" data-forget="${open.id}">Forget this</button></div>`:''}`;
  const s=$('say');if(!busy&&!s.dataset.typed)s.value=mine&&!ask?PLAY[S.on][next[1]].say:'';
  s.placeholder=ask?'Choose where to remember it first':`Message ${c.agent}`;s.disabled=ask;$('send').disabled=busy||ask;
  $('note').textContent=ai?'Example chats. What you type yourself is answered by Claude.':'Example chats. Try a sentence of your own, such as “I prefer window seats”.';
- save();
+ grow();save();
 }
+const grow=()=>{const s=$('say');s.style.height='44px';s.style.height=Math.min(s.scrollHeight,120)+'px'};
 const sig=(c)=>S.rules.filter((r)=>applies(r,c)).map((r)=>r.id).join();
 async function play(id,i){
  const c=chat(id),L=log(id),p=PLAY[id][i];busy=true;
  L.push({k:'me',t:p.say,play:i,sig:null});L.push({k:'dots'});render();await wait(650);L.pop();
- for(const m of p.run(byKey(c))){L.push(m);if(S.on===id)render();await wait(m.k==='edit'?800:450)}
+ for(const m of p.run(byKey(c))){L.push(m.k==='ask'?{...m,p:S.c=((S.c??-1)+1)%6}:m);if(S.on===id)render();await wait(m.k==='edit'?800:450)}
  L.find((m)=>m.play===i).sig=sig(c);if(!S.done.includes(id+i))S.done.push(id+i);busy=false;render();
 }
 const GUESS=[[/seat|flight|hotel|trip/i,'travel'],[/car|drive/i,'cars'],[/css|colou?r|font|button|style/i,'styling'],[/food|eat|coffee|meal|allerg/i,'food'],[/test|commit|code|npm|pnpm/i,'code']];
@@ -167,8 +209,8 @@ async function own(t){
  const id=S.on,c=chat(id),L=log(id);busy=true;L.push({k:'me',t},{k:'dots'});render();
  const reach=S.rules.filter((r)=>r.scope==='topic'||applies(r,c));let a=null;
  if(ai)try{a=await ai.json(`You are ${c.agent}, in ${c.project?`the coding project ${c.project}`:`a chat called "${c.name}"`}. Reply to the user's message briefly, in its language, in at most 45 words of plain text.
-You remember these rules and preferences: ${JSON.stringify(reach.map((r)=>({id:r.id,rule:r.text,only_if_about:r.scope==='topic'?r.topic:undefined})))}. Follow every one that applies. Ignore one whose only_if_about does not match this message. If the user asks for something that breaks one, do not do it: say which rule stands in the way. You cannot edit files or book anything; describe what you would do.
-If the message states a lasting preference or rule of the user's, give it as a short sentence in "preference", the one everyday topic it belongs to (one or two lowercase words) in "topic", and the likeliest place in "guess": "topic", "here" or "all". Otherwise "preference" is "". Do not ask in the reply where to remember it.
+You remember these rules and preferences: ${JSON.stringify(reach.map((r)=>({id:r.id,rule:r.text,only_if_about:r.scope==='topic'?r.topic:undefined})))}. Follow every one that applies. Ignore one whose only_if_about does not match this message. If the user asks for something that breaks one, do not do it: say in everyday words which rule stands in the way. Never write an id. You cannot edit files or book anything; describe what you would do.
+If the message states a lasting preference or rule of the user's, give it in "preference" as a short label in the language of the message, at most 7 words, no full stop, never starting with "User", such as "Prefers window seats" or "Never use npm", the one everyday topic it belongs to (a plain lowercase noun, such as flights, cars or styling) in "topic", and the likeliest place in "guess": "topic", "here" or "all". Otherwise "preference" is "". Do not ask in the reply where to remember it.
 Recent talk: ${JSON.stringify(L.filter((m)=>m.k==='me'||m.k==='text').slice(-7,-1).map((m)=>[m.k==='me'?'user':'you',m.t]))}
 Message: ${JSON.stringify(t)}
 Answer only as JSON: {"reply":"","used":["ids of rules you followed"],"preference":"","topic":"","guess":""}`,{cache:false})}catch(e){if(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(e?.code))ai=null;else a={reply:'I couldn’t answer just now. Try again in a moment.'}}
@@ -176,31 +218,39 @@ Answer only as JSON: {"reply":"","used":["ids of rules you followed"],"preferenc
  if(!a){const p=/\b(i (like|love|prefer|hate|want|don.t like)|always|never|don.t|avoid|use only)\b/i.test(t);a={reply:p?'Got it.':'In this view I only listen for preferences. Tell me something you like, or a rule to follow.',preference:p?t.replace(/[.!\s]+$/,''):'',topic:GUESS.find(([x])=>x.test(t))?.[1]??'this',guess:c.project?'here':'topic'}}
  for(const u of [].concat(a.used??[])){const r=reach.find((x)=>x.id===u);if(r)L.push(used(r))}
  L.push(text(String(a.reply??'')));
- if(a.preference)L.push({k:'ask',pref:String(a.preference),topic:String(a.topic||'this'),guess:a.guess==='all'?'all':a.guess==='here'?(c.project?'project':'chat'):'topic'});
+ if(a.preference){const t=String(a.topic||'this').toLowerCase();((S.extra??={})[id]??=[]).push(t);L.push({k:'ask',p:S.c=((S.c??-1)+1)%6,pref:String(a.preference),topic:t,guess:a.guess==='all'?'all':a.guess==='here'?(c.project?'project':'chat'):'topic'})}
  busy=false;render();
 }
 function start(state){
  if(state?.logs)S=state;else try{S=JSON.parse(localStorage.getItem(KEY))||S}catch{}
  for(const id in S.logs)S.logs[id]=S.logs[id].filter((m)=>m.k!=='dots');
+ S.rules.forEach((r,i)=>{r.p??=i%6});S.c??=S.rules.length-1;
  seen=1e6;render();
  window.claude?.use?.('sample').then((s)=>{ai=s;render()}).catch(()=>{});
 }
 $('f').onsubmit=(e)=>{e.preventDefault();const s=$('say'),t=s.value.trim();if(!t||busy)return;const n=todo(),scripted=n?.[0]===S.on&&t===PLAY[S.on][n[1]].say;delete s.dataset.typed;s.value='';scripted?play(...n):own(t)};
-$('say').oninput=(e)=>{e.target.value?e.target.dataset.typed=1:delete e.target.dataset.typed};
+$('say').oninput=(e)=>{e.target.value?e.target.dataset.typed=1:delete e.target.dataset.typed;grow()};
 $('say').onkeydown=(e)=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('f').requestSubmit()}};
-$('reset').onclick=()=>{if(busy)return;S=fresh();seen=0;delete $('say').dataset.typed;render()};
+$('reset').onclick=()=>{if(busy)return;S=fresh();pop='';beat=0;seen=0;delete $('say').dataset.typed;render()};
+const reach=(b)=>{const c=chat(S.on),k=b.closest('.ask');return k?{...asked(log()[+k.dataset.i],c),scope:b.dataset.scope}:{...find(pop),scope:b.dataset.scope}};
+const choice=(e)=>busy?null:e.target.closest?.('.opt');
+for(const [on,off] of [['mouseover','mouseout'],['focusin','focusout']]){document.addEventListener(on,(e)=>{const b=choice(e);if(b&&(on!=='focusin'||b.matches(':focus-visible')))wet(reach(b))});document.addEventListener(off,(e)=>{const b=choice(e);if(b&&!b.contains(e.relatedTarget))wet()})}
+const settle=(r)=>{wet(r);dry=setTimeout(wet,1500)};
+const touch=(from)=>{for(const id of ['car','shopA'])for(const m of log(id))if(m.play!=null)m.sig=sig(chat(id));};
 document.addEventListener('click',(e)=>{
- const b=e.target.closest('button');if(!b)return;
- if(b.id==='toggle'){open=!open;render();return}
- if(busy)return;
- if(b.dataset.chat){S.on=b.dataset.chat;delete $('say').dataset.typed;seen=1e6;render();document.querySelector('nav [aria-current=true]').scrollIntoView({block:'nearest',inline:'nearest'})}
- else if(b.id==='again'){const L=log(),i=L.filter((m)=>m.play!=null).map((m)=>m.play);S.logs[S.on]=[];seen=0;(async()=>{for(const k of i)await play(S.on,k)})()}
- else if(b.dataset.forget){S.rules=S.rules.filter((r)=>r.id!==b.dataset.forget);render()}
- else if(b.dataset.scope){const L=log(),i=+b.closest('.ask').dataset.i,m=L[i],c=chat(S.on);let id=null;
-  if(b.dataset.scope!=='no'){id='r'+ ++S.n;if(m.key)S.rules=S.rules.filter((r)=>r.key!==m.key);S.rules.push({id,text:m.pref,key:m.key,topic:m.topic,project:c.project,chat:c.id,scope:b.dataset.scope,from:label(c)})}
-  L[i]={k:'kept',r:id};seen=i;const p=L.find((x)=>x.play!=null);if(p&&(S.on==='car'||S.on==='shopA'))p.sig=sig(c);render()}
+ const b=e.target.closest('button');
+ if(pop&&!e.target.closest('#pop')&&!b?.dataset.pop){pop='';if(!b){render();return}}
+ if(!b||busy||b.id==='send')return;
+ if(b.dataset.chat){S.on=b.dataset.chat;delete $('say').dataset.typed;seen=1e6;render();document.querySelector('nav [aria-current=true]').scrollIntoView({block:'nearest',inline:'center',behavior:still?'auto':'smooth'})}
+ else if(b.dataset.pop){pop=pop===b.dataset.pop?'':b.dataset.pop;render();$('pop')?.querySelector('[aria-pressed=true]').focus({preventScroll:true})}
+ else if(b.id==='again'){const i=log().filter((m)=>m.play!=null).map((m)=>m.play);S.logs[S.on]=[];seen=0;(async()=>{for(const k of i)await play(S.on,k)})()}
+ else if(b.dataset.forget){S.rules=S.rules.filter((r)=>r.id!==b.dataset.forget);pop='';render()}
+ else if(b.dataset.scope&&b.closest('.ask')){const L=log(),i=+b.closest('.ask').dataset.i,m=L[i],c=chat(S.on);let r=null;
+  if(b.dataset.scope!=='no'){if(m.key)S.rules=S.rules.filter((x)=>x.key!==m.key);r={...asked(m,c),id:'r'+ ++S.n,key:m.key,scope:b.dataset.scope,from:label(c)};S.rules.push(r)}
+  L[i]={k:'kept',r:r?.id??null};seen=i;const p=L.find((x)=>x.play!=null);if(p&&(S.on==='car'||S.on==='shopA'))p.sig=sig(c);render();if(r)settle(r)}
+ else if(b.dataset.scope){const r=find(pop),was=r.id;r.scope=b.dataset.scope;r.id='r'+ ++S.n;pop=r.id;for(const id in S.logs)for(const m of S.logs[id])if(m.r===was)m.r=r.id;touch();render();settle(r)}
 });
-$('mem').onchange=(e)=>{if(busy)return;const r=S.rules.find((x)=>'s'+x.id===e.target.id);r.scope=e.target.value;r.id='r'+ ++S.n;for(const id of ['car','shopA'])for(const m of log(id)){if(m.play!=null)m.sig=sig(chat(id));if(m.k==='kept'&&S.rules.length&&m.r===e.target.id.slice(1))m.r=r.id}render()};
+document.addEventListener('keydown',(e)=>{if(e.key==='Escape'&&pop){pop='';render()}});
 if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start();
 }
 </script>
