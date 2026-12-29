@@ -22,6 +22,8 @@ else if (cmd === 'rules') {
   const { Rules } = await import('../src/rules.js'), b = new Rules(), r = (await b.all()).find((x) => x.id === arg);
   if (r) await b.forget(r); console.log(r ? `Forgotten: ${r.text}` : 'There is no such rule.');
 } else if (cmd === 'setup' && AGENTS[arg]) {
+  const { HOME, keepConfig } = await import('../src/config.js'); keepConfig();
+  const own = process.env.ONLY_HERE_HOME ? ['--env', `ONLY_HERE_HOME=${HOME}`] : [];
   const [name, file] = AGENTS[arg]; mkdirSync(dirname(file), { recursive: true });
   const have = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {}; if (existsSync(file)) copyFileSync(file, `${file}.before-only-here`);
   have.hooks ??= {};
@@ -30,7 +32,7 @@ else if (cmd === 'rules') {
     have.hooks[ev] = [...others, { ...(ev === 'PreToolUse' && { matcher: TOOLS[arg] }), hooks: [{ type: 'command', command: `${run} hook ${name}`, timeout: 15 }] }];
   }
   writeFileSync(file, JSON.stringify(have, null, 2));
-  const add = arg === 'claude' ? ['mcp', 'add', '--scope', 'user', 'only-here', '--', process.execPath, me, 'mcp', name] : ['mcp', 'add', 'only-here', '--', process.execPath, me, 'mcp', name];
+  const add = arg === 'claude' ? ['mcp', 'add', '--scope', 'user', 'only-here', ...own, '--', process.execPath, me, 'mcp', name] : ['mcp', 'add', 'only-here', ...own, '--', process.execPath, me, 'mcp', name];
   spawnSync(arg, ['mcp', 'remove', ...(arg === 'claude' ? ['--scope', 'user'] : []), 'only-here'], { stdio: 'ignore' });
   const r = spawnSync(arg, add, { encoding: 'utf8' });
   console.log(`Hooks written to ${file}.`); console.log(r.status === 0 ? 'Tools added.' : `Add the tools yourself: ${arg} ${add.join(' ')}`);

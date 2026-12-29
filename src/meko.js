@@ -2,10 +2,11 @@
 import { readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
+import { get } from './config.js';
 
-const url = () => process.env.MEKO_MCP_URL ?? 'http://127.0.0.1:7777/mcp';
+const url = () => get('MEKO_MCP_URL') ?? 'http://127.0.0.1:7777/mcp';
 // A local Meko writes its client token here, so a local setup needs no key at all.
-const token = () => process.env.MEKO_TOKEN ?? (() => { try { return readFileSync(join(homedir(), '.meko', 'client.token'), 'utf8').trim(); } catch { return ''; } })();
+const token = () => get('MEKO_TOKEN') ?? (() => { try { return readFileSync(join(homedir(), '.meko', 'client.token'), 'utf8').trim(); } catch { return ''; } })();
 let next = 1;
 
 export async function call(name, args = {}) {
