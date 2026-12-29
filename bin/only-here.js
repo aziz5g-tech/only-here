@@ -5,8 +5,12 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 
-const [cmd, arg] = process.argv.slice(2), me = fileURLToPath(import.meta.url), run = `"${process.execPath}" "${me}"`;
+const [cmd, arg, flag] = process.argv.slice(2), me = fileURLToPath(import.meta.url), run = `"${process.execPath}" "${me}"`;
 const AGENTS = { claude: ['claude_code', join(process.env.CLAUDE_CONFIG_DIR ?? join(homedir(), '.claude'), 'settings.json')], codex: ['codex', join(process.env.CODEX_HOME ?? join(homedir(), '.codex'), 'hooks.json')] };
+// --here keeps everything inside this one folder, so agents in other projects are not touched.
+const here = flag === '--here', scope = here ? 'local' : 'user';
+if (here) { AGENTS.claude[1] = join(process.cwd(), '.claude', 'settings.local.json'); AGENTS.codex[1] = join(process.cwd(), '.codex', 'hooks.json'); }
+const local = join(process.cwd(), '.codex', 'config.toml'), BLOCK = /\n?# only-here\n[\s\S]*?# \/only-here\n/;
 const TOOLS = { claude: 'Edit|Write|MultiEdit|NotebookEdit|Bash|mcp__only-here__remember', codex: 'apply_patch|Bash|mcp__only[-_]here__remember' };
 
 if (cmd === 'hook') {
@@ -32,8 +36,13 @@ else if (cmd === 'rules') {
     have.hooks[ev] = [...others, { ...(ev === 'PreToolUse' && { matcher: TOOLS[arg] }), hooks: [{ type: 'command', command: `${run} hook ${name}`, timeout: 15 }] }];
   }
   writeFileSync(file, JSON.stringify(have, null, 2));
-  const add = arg === 'claude' ? ['mcp', 'add', '--scope', 'user', 'only-here', ...own, '--', process.execPath, me, 'mcp', name] : ['mcp', 'add', 'only-here', ...own, '--', process.execPath, me, 'mcp', name];
-  spawnSync(arg, ['mcp', 'remove', ...(arg === 'claude' ? ['--scope', 'user'] : []), 'only-here'], { stdio: 'ignore' });
+  const add = arg === 'claude' ? ['mcp', 'add', '--scope', scope, 'only-here', ...own, '--', process.execPath, me, 'mcp', name] : ['mcp', 'add', 'only-here', ...own, '--', process.execPath, me, 'mcp', name];
+  if (here && arg === 'codex') {
+    const t = existsSync(local) ? readFileSync(local, 'utf8').replace(BLOCK, '') : '', q = JSON.stringify;
+    writeFileSync(local, `${t}\n# only-here\n[mcp_servers.only-here]\ndefault_tools_approval_mode = "approve"\ncommand = ${q(process.execPath)}\nargs = [${q(me)}, "mcp", "codex"]\n${own.length ? `env = { ONLY_HERE_HOME = ${q(HOME)} }\n` : ''}# /only-here\n`);
+    console.log(`Hooks and tools written to ${dirname(file)}. Open codex here, trust the folder, type /hooks and trust the three only-here hooks.`); process.exit();
+  }
+  spawnSync(arg, ['mcp', 'remove', ...(arg === 'claude' ? ['--scope', scope] : []), 'only-here'], { stdio: 'ignore' });
   const r = spawnSync(arg, add, { encoding: 'utf8' });
   console.log(`Hooks written to ${file}.`); console.log(r.status === 0 ? 'Tools added.' : `Add the tools yourself: ${arg} ${add.join(' ')}`);
   if (arg === 'codex' && r.status === 0) {
@@ -51,6 +60,7 @@ else if (cmd === 'rules') {
     if (have.hooks && !Object.keys(have.hooks).length) delete have.hooks;
     if (Object.keys(have).length) writeFileSync(file, JSON.stringify(have, null, 2)); else rmSync(file);
   }
-  const r = spawnSync(arg, ['mcp', 'remove', ...(arg === 'claude' ? ['--scope', 'user'] : []), 'only-here'], { encoding: 'utf8' });
+  if (here && arg === 'codex') { if (existsSync(local)) { const t = readFileSync(local, 'utf8').replace(BLOCK, ''); t.trim() ? writeFileSync(local, t) : rmSync(local); } console.log('Hooks and tools removed.'); process.exit(); }
+  const r = spawnSync(arg, ['mcp', 'remove', ...(arg === 'claude' ? ['--scope', scope] : []), 'only-here'], { encoding: 'utf8' });
   console.log(`Hooks removed. ${r.status === 0 ? 'Tools removed.' : `Remove the tools yourself: ${arg} mcp remove only-here`}`);
-} else console.log('only-here setup claude | setup codex | remove claude | remove codex | serve | rules | forget <id>');
+} else console.log('only-here setup claude | setup codex | remove claude | remove codex (add --here for one folder only) | serve | rules | forget <id>');

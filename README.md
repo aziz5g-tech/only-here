@@ -30,7 +30,7 @@ You need Node 20 or newer, and Claude Code or Codex.
 
 `node bin/only-here.js rules` lists what is kept, and `forget <id>` removes a rule. There is nothing to `npm install`.
 
-To take it out again: `node bin/only-here.js remove claude` and `remove codex`. Your other settings stay as they are.
+To take it out again: `node bin/only-here.js remove claude` and `remove codex`. Your other settings stay as they are. Add `--here` to either command, inside a project, to use Only Here in that project alone.
 
 ## Try the page
 
