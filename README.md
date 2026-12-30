@@ -42,6 +42,10 @@ The page plays the same story with six example chats. The example replies are wr
 
 ![The end of the story: the blog is free to change main.css](docs/page.png)
 
+### Put the page online
+
+`scripts/run.sh` runs the page and its own Meko on one Linux machine, and installs Meko the first time. `ORG=my-org ./scripts/sprite.sh` puts both on a [Fly.io Sprite](https://fly.io/sprites), with a private address until you add `OPEN=1`. With a Gemini connector on the Sprite, no model key is stored on it.
+
 ## How it works
 
 ```
