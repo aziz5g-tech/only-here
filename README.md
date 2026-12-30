@@ -4,6 +4,10 @@ You tell a coding agent a rule. It breaks the rule an hour later, or it follows 
 
 Only Here asks one short question when you state a rule or a preference: **where does this belong?** Only this chat, only this project, whenever a topic comes up, or everywhere. The answer is kept in [Meko](https://github.com/yugabyte/meko), so Claude Code and Codex share it. An agent that is about to break a rule is stopped before the file is saved, and the rule stays out of every other project.
 
+**[Try it](https://only-here-cam3z.sprites.app)** · **[Watch it, 2 minutes](https://youtu.be/OluKHbMHm2E)** · [Slides](docs/slides.pdf)
+
+The page sleeps when nobody is there, so the first visit can take a moment.
+
 ![The question](docs/question.png)
 
 ## Try it with your agents
