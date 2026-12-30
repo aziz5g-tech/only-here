@@ -15,7 +15,7 @@ const toPage = (r) => ({ ...r, project: r.project?.name ?? null, scope: r.scope 
 const scopeOf = (s, c) => { if (!SCOPES.includes(s) || (s === 'project' && !c.project)) throw bad('No such place'); return s === 'all' ? 'everywhere' : s; };
 
 // A free model and a free Meko plan have limits, so one visitor cannot use them up for everyone.
-const LIMIT = { visitor: 25, day: 400 }; let day = '', total = 0; const used = new Map();
+const LIMIT = { visitor: 25, day: +(process.env.DAY_LIMIT ?? 400) }; let day = '', total = 0; const used = new Map();
 function spend(v) {
   const d = new Date().toISOString().slice(0, 10); if (d !== day) { day = d; total = 0; used.clear(); }
   if ((used.get(v) ?? 0) >= LIMIT.visitor || total >= LIMIT.day) throw bad('That is all the typing this demo can answer today. The example messages still work.', 429);

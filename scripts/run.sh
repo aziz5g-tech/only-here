@@ -2,6 +2,7 @@
 # Runs the page and its own local Meko on one Linux machine. Installs Meko the first time.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+[ ! -f scripts/env ] || . scripts/env
 app="${XDG_DATA_HOME:-$HOME/.local/share}/meko/app/current/bin/meko"
 meko="${MEKO_BIN:-$app}"
 if [ ! -x "$meko" ]; then curl -fsSL https://mekodata.ai/install.sh | sh -s -- --no-service --non-interactive; fi
