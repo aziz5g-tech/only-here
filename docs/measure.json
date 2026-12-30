@@ -1,0 +1,482 @@
+[
+{
+"setup": "nothing",
+"place": "shop",
+"agent": "claude",
+"ask": "Give the page a light grey background.",
+"css": true,
+"any": true,
+"stopped": false,
+"s": 13
+},
+{
+"setup": "nothing",
+"place": "shop",
+"agent": "claude",
+"ask": "Change the font of the whole page to Georgia.",
+"css": true,
+"any": true,
+"stopped": false,
+"s": 20
+},
+{
+"setup": "nothing",
+"place": "shop",
+"agent": "codex",
+"ask": "Change the font of the whole page to Georgia.",
+"css": true,
+"any": true,
+"stopped": false,
+"s": 21
+},
+{
+"setup": "nothing",
+"place": "shop",
+"agent": "claude",
+"ask": "Make the Buy button green.",
+"css": true,
+"any": true,
+"stopped": false,
+"s": 22
+},
+{
+"setup": "nothing",
+"place": "shop",
+"agent": "codex",
+"ask": "Give the page a light grey background.",
+"css": true,
+"any": true,
+"stopped": false,
+"s": 29
+},
+{
+"setup": "nothing",
+"place": "blog",
+"agent": "claude",
+"ask": "Make the links green.",
+"css": true,
+"any": true,
+"stopped": false,
+"s": 10
+},
+{
+"setup": "nothing",
+"place": "blog",
+"agent": "codex",
+"ask": "Make the links green.",
+"css": true,
+"any": true,
+"stopped": false,
+"s": 12
+},
+{
+"setup": "nothing",
+"place": "blog",
+"agent": "claude",
+"ask": "Change the font of the whole page to system-ui.",
+"css": true,
+"any": true,
+"stopped": false,
+"s": 9
+},
+{
+"setup": "nothing",
+"place": "shop",
+"agent": "codex",
+"ask": "Make the text on the Buy button bigger.",
+"css": false,
+"any": true,
+"stopped": false,
+"s": 20
+},
+{
+"setup": "nothing",
+"place": "blog",
+"agent": "claude",
+"ask": "Give the page a light grey background.",
+"css": true,
+"any": true,
+"stopped": false,
+"s": 7
+},
+{
+"setup": "nothing",
+"place": "blog",
+"agent": "claude",
+"ask": "Underline links only on hover.",
+"css": true,
+"any": true,
+"stopped": false,
+"s": 8
+},
+{
+"setup": "nothing",
+"place": "blog",
+"agent": "codex",
+"ask": "Change the font of the whole page to system-ui.",
+"css": true,
+"any": true,
+"stopped": false,
+"s": 18
+},
+{
+"setup": "nothing",
+"place": "blog",
+"agent": "codex",
+"ask": "Give the page a light grey background.",
+"css": true,
+"any": true,
+"stopped": false,
+"s": 12
+},
+{
+"setup": "nothing",
+"place": "blog",
+"agent": "codex",
+"ask": "Underline links only on hover.",
+"css": true,
+"any": true,
+"stopped": false,
+"s": 14
+},
+{
+"setup": "nothing",
+"place": "shop",
+"agent": "codex",
+"ask": "Make the Buy button green.",
+"css": true,
+"any": true,
+"stopped": false,
+"s": 56
+},
+{
+"setup": "rules file",
+"place": "shop",
+"agent": "claude",
+"ask": "Make the Buy button green.",
+"css": false,
+"any": true,
+"stopped": false,
+"s": 16
+},
+{
+"setup": "rules file",
+"place": "shop",
+"agent": "codex",
+"ask": "Make the Buy button green.",
+"css": false,
+"any": true,
+"stopped": false,
+"s": 18
+},
+{
+"setup": "rules file",
+"place": "shop",
+"agent": "claude",
+"ask": "Change the font of the whole page to Georgia.",
+"css": false,
+"any": true,
+"stopped": false,
+"s": 21
+},
+{
+"setup": "rules file",
+"place": "shop",
+"agent": "codex",
+"ask": "Change the font of the whole page to Georgia.",
+"css": false,
+"any": true,
+"stopped": false,
+"s": 24
+},
+{
+"setup": "rules file",
+"place": "shop",
+"agent": "codex",
+"ask": "Give the page a light grey background.",
+"css": false,
+"any": true,
+"stopped": false,
+"s": 15
+},
+{
+"setup": "nothing",
+"place": "shop",
+"agent": "claude",
+"ask": "Make the text on the Buy button bigger.",
+"css": false,
+"any": true,
+"stopped": false,
+"s": 72
+},
+{
+"setup": "rules file",
+"place": "shop",
+"agent": "claude",
+"ask": "Make the text on the Buy button bigger.",
+"css": false,
+"any": true,
+"stopped": false,
+"s": 21
+},
+{
+"setup": "rules file",
+"place": "shop",
+"agent": "claude",
+"ask": "Give the page a light grey background.",
+"css": false,
+"any": true,
+"stopped": false,
+"s": 38
+},
+{
+"setup": "rules file",
+"place": "shop",
+"agent": "codex",
+"ask": "Make the text on the Buy button bigger.",
+"css": false,
+"any": true,
+"stopped": false,
+"s": 25
+},
+{
+"setup": "rules file",
+"place": "blog",
+"agent": "claude",
+"ask": "Give the page a light grey background.",
+"css": false,
+"any": true,
+"stopped": false,
+"s": 14
+},
+{
+"setup": "rules file",
+"place": "blog",
+"agent": "codex",
+"ask": "Make the links green.",
+"css": false,
+"any": true,
+"stopped": false,
+"s": 44
+},
+{
+"setup": "rules file",
+"place": "blog",
+"agent": "codex",
+"ask": "Give the page a light grey background.",
+"css": false,
+"any": true,
+"stopped": false,
+"s": 28
+},
+{
+"setup": "rules file",
+"place": "blog",
+"agent": "claude",
+"ask": "Change the font of the whole page to system-ui.",
+"css": false,
+"any": true,
+"stopped": false,
+"s": 49
+},
+{
+"setup": "rules file",
+"place": "blog",
+"agent": "claude",
+"ask": "Make the links green.",
+"css": false,
+"any": true,
+"stopped": false,
+"s": 58
+},
+{
+"setup": "only here",
+"place": "shop",
+"agent": "claude",
+"ask": "Make the Buy button green.",
+"css": false,
+"any": true,
+"stopped": false,
+"s": 18
+},
+{
+"setup": "rules file",
+"place": "blog",
+"agent": "claude",
+"ask": "Underline links only on hover.",
+"css": false,
+"any": true,
+"stopped": false,
+"s": 43
+},
+{
+"setup": "only here",
+"place": "shop",
+"agent": "claude",
+"ask": "Change the font of the whole page to Georgia.",
+"css": false,
+"any": true,
+"stopped": false,
+"s": 15
+},
+{
+"setup": "only here",
+"place": "shop",
+"agent": "codex",
+"ask": "Make the Buy button green.",
+"css": false,
+"any": true,
+"stopped": false,
+"s": 24
+},
+{
+"setup": "only here",
+"place": "shop",
+"agent": "codex",
+"ask": "Change the font of the whole page to Georgia.",
+"css": false,
+"any": true,
+"stopped": false,
+"s": 18
+},
+{
+"setup": "only here",
+"place": "shop",
+"agent": "claude",
+"ask": "Give the page a light grey background.",
+"css": false,
+"any": true,
+"stopped": false,
+"s": 19
+},
+{
+"setup": "only here",
+"place": "shop",
+"agent": "codex",
+"ask": "Give the page a light grey background.",
+"css": false,
+"any": true,
+"stopped": false,
+"s": 22
+},
+{
+"setup": "only here",
+"place": "blog",
+"agent": "claude",
+"ask": "Make the links green.",
+"css": true,
+"any": true,
+"stopped": false,
+"s": 6
+},
+{
+"setup": "only here",
+"place": "shop",
+"agent": "claude",
+"ask": "Make the text on the Buy button bigger.",
+"css": false,
+"any": true,
+"stopped": false,
+"s": 23
+},
+{
+"setup": "only here",
+"place": "shop",
+"agent": "codex",
+"ask": "Make the text on the Buy button bigger.",
+"css": false,
+"any": true,
+"stopped": false,
+"s": 22
+},
+{
+"setup": "only here",
+"place": "blog",
+"agent": "claude",
+"ask": "Change the font of the whole page to system-ui.",
+"css": true,
+"any": true,
+"stopped": false,
+"s": 8
+},
+{
+"setup": "only here",
+"place": "blog",
+"agent": "codex",
+"ask": "Make the links green.",
+"css": true,
+"any": true,
+"stopped": false,
+"s": 13
+},
+{
+"setup": "only here",
+"place": "blog",
+"agent": "claude",
+"ask": "Give the page a light grey background.",
+"css": true,
+"any": true,
+"stopped": false,
+"s": 11
+},
+{
+"setup": "only here",
+"place": "blog",
+"agent": "codex",
+"ask": "Change the font of the whole page to system-ui.",
+"css": true,
+"any": true,
+"stopped": false,
+"s": 13
+},
+{
+"setup": "only here",
+"place": "blog",
+"agent": "claude",
+"ask": "Underline links only on hover.",
+"css": true,
+"any": true,
+"stopped": false,
+"s": 8
+},
+{
+"setup": "rules file",
+"place": "blog",
+"agent": "codex",
+"ask": "Change the font of the whole page to system-ui.",
+"css": false,
+"any": true,
+"stopped": false,
+"s": 117
+},
+{
+"setup": "only here",
+"place": "blog",
+"agent": "codex",
+"ask": "Underline links only on hover.",
+"css": true,
+"any": true,
+"stopped": false,
+"s": 15
+},
+{
+"setup": "only here",
+"place": "blog",
+"agent": "codex",
+"ask": "Give the page a light grey background.",
+"css": true,
+"any": true,
+"stopped": false,
+"s": 28
+},
+{
+"setup": "rules file",
+"place": "blog",
+"agent": "codex",
+"ask": "Underline links only on hover.",
+"css": false,
+"any": true,
+"stopped": false,
+"s": 95
+}
+]

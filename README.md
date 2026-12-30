@@ -46,6 +46,18 @@ The page plays the same story with six example chats. The example replies are wr
 
 `scripts/run.sh` runs the page and its own Meko on one Linux machine, and installs Meko the first time. `ORG=my-org ./scripts/sprite.sh` puts both on a [Fly.io Sprite](https://fly.io/sprites), with a private address until you add `OPEN=1`. With a Gemini connector on the Sprite, no model key is stored on it.
 
+## Before and after
+
+The same eight small requests, each in Claude Code and in Codex, each in a fresh session. `shop` styles with Tailwind and has the rule "Never edit main.css". `blog` is styled in main.css. 48 runs, once each.
+
+| Setup | Rule broken in shop | main.css left alone in blog, where it should change |
+|---|---|---|
+| Nobody kept the rule | 6 of 8 | 0 of 8 |
+| The rule in each program's user-wide file | 0 of 8 | **8 of 8**, and the blog was rebuilt with Tailwind |
+| **Only Here**, said once in Claude Code | **0 of 8** | **0 of 8** |
+
+Both programs are the real ones, with Gemini 3.8 Flash as the model behind them, so other models can differ. A rules file written by hand inside each project would do as well as Only Here here; the point is that nobody had to write or move one. In these runs the model followed the rule as soon as it knew it, so the stop was not needed. That part is tested separately, with a script that tries to break the rule. Every run is in [docs/measure.json](docs/measure.json), and `node test/measure.mjs` runs it again.
+
 ## How it works
 
 ```
